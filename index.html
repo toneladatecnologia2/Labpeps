@@ -1186,8 +1186,7 @@
         // 3. Monta a mensagem estruturada para o WhatsApp
         const itemsLines = orderItems
           .map(it => `• ${it.qty}x *${it.productName}* — ${formatBRL(it.unitPrice)} un. = *${formatBRL(it.subtotal)}*`)
-          .join("
-");
+          .join("\n");
 
         let waText = `Olá *${BRAND_NAME}*! Gostaria de finalizar meu pedido:
 
@@ -1677,8 +1676,7 @@ Digite o novo valor (use ponto para centavos, ex: 380.00):`, Number(currentPrice
     window.importBulkProducts = async function () {
       const raw = document.getElementById("bulkInput").value.trim();
       if (!raw) return;
-      const lines = raw.split("
-").filter(l => l.trim());
+      const lines = raw.split("\n").filter(l => l.trim());
       let count = 0;
 
       for (const line of lines) {
