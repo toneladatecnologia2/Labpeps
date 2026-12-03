@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LabPeps — Peptídeos & Pronta Entrega</title>
+  <link rel="icon" type="image/jpeg" href="logo-LabPeps.jpg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f0fdf4; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #6ee7b7; border-radius: 3px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- TELA / BANNER INICIAL DE BOAS-VINDAS E CADASTRO -->
+  <section id="welcomeGateScreen" class="flex-1 flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-sky-100 via-white to-emerald-50">
+    <div class="max-w-4xl w-full bg-white border border-sky-200 shadow-sky-950/15 rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <!-- Banner Esquerdo -->
+      <div class="lg:col-span-6 bg-gradient-to-br from-sky-900 via-sky-700 to-emerald-600 text-white p-8 sm:p-10 flex flex-col justify-between space-y-6">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-16 h-16 rounded-full bg-white/15 border-2 border-white shadow-lg flex items-center justify-center font-extrabold text-xl tracking-tight shrink-0 overflow-hidden">
+              <img src="logo-LabPeps.jpg" alt="LabPeps" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
+              <span style="display:none;" class="w-full h-full items-center justify-center text-white font-black text-lg">LP</span>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-white/20 text-white">
+                Venda Direta • Acesso Exclusivo
+              </span>
+              <h1 class="text-xl font-extrabold tracking-tight mt-1">LabPeps</h1>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">Sejam bem-vindos!</h2>
+            <p class="text-sm text-sky-50 mt-3 leading-relaxed">
+              Bem-vindos ao portal oficial de venda direta de peptídeos da <strong>LabPeps</strong>. Para consultar nosso catálogo atualizado com estoque em tempo real, montar seu carrinho e finalizar seu pedido direto pelo WhatsApp, crie seu cadastro gratuito ou entre com sua conta.
+            </p>
+          </div>
+
+          <div class="space-y-2 pt-2 text-xs text-sky-50">
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center font-bold">✓</span>
+              <span>Catálogo exclusivo de peptídeos para clientes cadastrados</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center font-bold">✓</span>
+              <span>Pronta entrega com controle de estoque em tempo real</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center font-bold">✓</span>
+              <span>Finalização rápida e direta pelo WhatsApp oficial</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-white/20 flex items-center justify-between text-[11px] text-sky-50">
+          <span>LabPeps • Peptídeos de Alta Pureza</span>
+          <button type="button" onclick="openAdminModal()" class="underline hover:text-white font-semibold">
+            Área Admin
+          </button>
+        </div>
+      </div>
+
+      <!-- Formulário Direito -->
+      <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-center bg-white">
+        <div class="flex gap-4 border-b border-sky-200 pb-3">
+          <button type="button" id="gateTabRegister" onclick="switchGateAuthMode('register')" class="text-sm font-bold text-sky-800 border-b-2 border-emerald-600 pb-1">
+            Criar Cadastro
+          </button>
+          <button type="button" id="gateTabLogin" onclick="switchGateAuthMode('login')" class="text-sm font-bold text-slate-400 hover:text-slate-700 pb-1">
+            Já tenho conta
+          </button>
+        </div>
+
+        <form id="gateRegisterForm" onsubmit="handleGateRegister(event)" class="mt-5 space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Nome Completo *</label>
+            <input id="gateRegName" type="text" required placeholder="Digite seu nome completo"
+              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail *</label>
+            <input id="gateRegEmail" type="email" required placeholder="seuemail@exemplo.com"
+              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Telefone / WhatsApp (com DDD) *</label>
+            <input id="gateRegPhone" type="tel" required placeholder="Ex: 11999998888"
+              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Crie uma Senha *</label>
+            <input id="gateRegPassword" type="password" required minlength="4" placeholder="Mínimo 4 caracteres"
+              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-md">
+            Cadastrar e Acessar Catálogo &rarr;
+          </button>
+        </form>
+
+        <form id="gateLoginForm" onsubmit="handleGateLogin(event)" class="hidden mt-5 space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail cadastrado *</label>
+            <input id="gateLoginEmail" type="email" required placeholder="seuemail@exemplo.com"
+              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Senha *</label>
+            <input id="gateLoginPassword" type="password" required placeholder="Sua senha"
+              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-md">
+            Entrar e Acessar Catálogo &rarr;
+          </button>
+          <p class="text-center text-xs text-slate-500 pt-1">
+            Primeiro acesso? <button type="button" onclick="switchGateAuthMode('register')" class="text-sky-800 font-semibold underline">Crie seu cadastro agora</button>
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <footer class="mt-6 text-center text-xs text-slate-500">
+      Desenvolvido pela <strong class="text-emerald-700 font-bold">Tonelada Tecnologia</strong> — <span class="italic">uma tecnologia de peso</span>.
+    </footer>
+  </section>
+
+  <!-- CONTEÚDO PRINCIPAL DA LOJA -->
+  <div id="mainAppContainer" class="hidden flex-1 flex flex-col">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-sky-200/80 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-3">
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-sky-900 to-emerald-600 border-2 border-emerald-500 shadow-md shrink-0 flex items-center justify-center overflow-hidden">
+            <img src="logo-LabPeps.jpg" alt="LabPeps" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
+            <span style="display:none;" class="w-full h-full items-center justify-center text-white font-extrabold text-sm">LP</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-bold text-sm sm:text-lg leading-tight text-slate-900">LabPeps</h1>
+              <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-gradient-to-r from-sky-900 to-emerald-600 text-white shadow-sm">
+                Venda Direta
+              </span>
+              <span id="storeClosedBadge" class="hidden md:inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-red-100 text-red-800 border border-red-300">
+                ⏸ Loja pausada temporariamente
+              </span>
+            </div>
+            <p class="text-[10px] sm:text-xs text-slate-500">Peptídeos Pronta Entrega • Finalização Direta pelo WhatsApp</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <span id="adminBypassBadge" class="hidden px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 border border-amber-300 text-[11px] font-bold">
+            Modo Admin
+          </span>
+
+          <button type="button" onclick="openCartModal()" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition shadow-sm">
+            🛒 <span class="hidden sm:inline">Carrinho</span>
+            <span id="headerCartCount" class="px-1.5 py-0.5 text-[10px] font-extrabold rounded-full bg-white text-sky-800">0</span>
+          </button>
+
+          <button type="button" id="headerMyOrdersBtn" onclick="openMyOrdersModal()" class="px-3 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-semibold transition">
+            Meus Pedidos (<span id="headerOrderCount">0</span>)
+          </button>
+          <button type="button" id="headerLogoutBtn" onclick="logoutClient()" class="px-2.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs" title="Sair da conta">
+            Sair
+          </button>
+
+          <button type="button" onclick="openAdminModal()" class="relative px-2.5 sm:px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs sm:text-sm font-medium transition">
+            Admin
+            <span id="headerLowStockDot" class="hidden absolute -top-1 -right-1 w-3 h-3 rounded-full bg-red-600 border-2 border-white animate-pulse" title="Alerta de Estoque Baixo"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Barra Cliente Logado -->
+    <div id="loggedClientBar" class="hidden bg-gradient-to-r from-sky-100/80 to-emerald-100/80 border-b border-sky-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span class="text-slate-500">Logado: <strong id="loggedClientName" class="text-slate-900"></strong></span>
+          <span id="loggedClientPhoneBadge" class="px-2.5 py-0.5 rounded-full bg-white text-sky-800 border border-sky-200 font-semibold">
+            WhatsApp: -
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="openMyOrdersModal()" class="text-sky-800 hover:underline font-bold">
+            📋 Histórico dos Meus Pedidos (<span id="loggedClientOrdersCount">0</span>) &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Banner Loja Pausada (se o Admin fechar manualmente) -->
+    <div id="storePausedBanner" class="hidden bg-sky-950 text-white border-b border-sky-700">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2.5">
+          <span class="text-lg">⏸️</span>
+          <p>
+            <strong>Atendimento temporariamente pausado:</strong> Novos pedidos estão pausados pelo administrador no momento. Você ainda pode consultar o catálogo e acompanhar seus pedidos anteriores.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Banner Alerta de Estoque Baixo (Visível apenas quando Admin está logado) -->
+    <div id="adminLowStockTopBanner" class="hidden bg-red-600 text-white border-b border-red-700">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="text-base">🚨</span>
+          <p>
+            <strong>ALERTA DE ESTOQUE (≤ 5 unidades):</strong> <span id="adminLowStockTopText">Existem produtos com 5 ou menos peças em estoque!</span>
+          </p>
+        </div>
+        <button type="button" onclick="openAdminModal(); switchAdminTab('stock_alerts');" class="px-3 py-1 rounded-lg bg-white text-red-700 font-extrabold hover:bg-red-50 shrink-0">
+          Ver Alertas de Estoque &rarr;
+        </button>
+      </div>
+    </div>
+
+    <!-- Hero / Como Funciona -->
+    <section class="bg-gradient-to-b from-sky-100/70 via-sky-50/40 to-white border-b border-sky-200/70 py-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-900 font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h3 class="font-semibold text-sm text-slate-900">Escolha seus Peptídeos</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Navegue pelo catálogo em ordem alfabética (A–Z), confira a disponibilidade em estoque e adicione ao carrinho.</p>
+            </div>
+          </div>
+          <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h3 class="font-semibold text-sm text-slate-900">Finalize no WhatsApp</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Ao finalizar o carrinho, seu pedido é registrado, o estoque é reservado e a lista completa vai direto para o WhatsApp da <strong>LabPeps</strong>.</p>
+            </div>
+          </div>
+          <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-800 font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
+            <div>
+              <h3 class="font-semibold text-sm text-slate-900">Pagamento e Envio Ágil</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Combine o frete e a forma de pagamento diretamente no atendimento via WhatsApp e acompanhe seu código de rastreio aqui no portal.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filtros e Busca -->
+        <div class="mt-6 flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <input id="searchInput" type="text" placeholder="Buscar peptídeo por nome ou categoria (ordem alfabética A-Z)..." oninput="renderCatalog()"
+              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-4 py-2.5 text-sm outline-none" />
+          </div>
+          <select id="categoryFilter" onchange="renderCatalog()"
+            class="bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-4 py-2.5 text-sm outline-none">
+            <option value="ALL">Todas as Categorias</option>
+          </select>
+          <select id="stockFilter" onchange="renderCatalog()"
+            class="bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-4 py-2.5 text-sm outline-none">
+            <option value="ALL">Todos os Produtos (A–Z)</option>
+            <option value="IN_STOCK">Somente Disponíveis em Estoque</option>
+            <option value="LAST_UNITS">Últimas Unidades (≤ 5 pçs)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-20">
+      <div id="loadingState" class="text-center py-16">
+        <div class="inline-block w-8 h-8 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin"></div>
+        <p class="text-slate-500 text-sm mt-3">Sincronizando catálogo e estoque em tempo real...</p>
+      </div>
+
+      <div id="emptyState" class="hidden text-center py-16 bg-white border border-sky-200/80 shadow-sm rounded-2xl">
+        <p class="text-slate-900 font-semibold">Nenhum produto encontrado</p>
+        <p class="text-slate-500 text-sm mt-1">Aguarde o cadastro de produtos ou ajuste os filtros de busca.</p>
+      </div>
+
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    </main>
+
+    <!-- Rodapé Oficial Tonelada Tecnologia -->
+    <footer class="bg-white border-t border-sky-200/80 text-slate-500 py-5 px-4 text-center text-xs mt-auto">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span>© LabPeps — Todos os direitos reservados</span>
+        <span>
+          Desenvolvido pela <strong class="text-emerald-700 font-bold">Tonelada Tecnologia</strong> — <span class="italic">uma tecnologia de peso</span>.
+        </span>
+      </div>
+    </footer>
+
+    <!-- BARRA FLUTUANTE DO CARRINHO -->
+    <div id="floatingCartBar" class="hidden fixed bottom-4 inset-x-4 z-40 max-w-3xl mx-auto">
+      <div class="bg-slate-900 text-white rounded-2xl p-3.5 sm:px-5 shadow-2xl border border-emerald-400/50 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-base shrink-0">
+            🛒
+          </div>
+          <div>
+            <p class="text-xs text-emerald-300 font-semibold">
+              <span id="floatingCartPieces">0</span> item(ns) no carrinho
+            </p>
+            <p class="text-sm sm:text-base font-extrabold text-white">
+              Total do Pedido: <span id="floatingCartTotal" class="text-emerald-400">R$ 0,00</span>
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="openCartModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition shadow-md">
+          Finalizar no WhatsApp &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CARRINHO (FINALIZAÇÃO DIRETA NO WHATSAPP) -->
+  <div id="cartModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white border border-sky-200 rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="flex justify-between items-start gap-3 border-b border-sky-200 pb-3.5 shrink-0">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-sky-100 text-sky-900">🛒 Carrinho LabPeps</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-600 text-white">Venda Direta</span>
+          </div>
+          <h2 class="text-lg font-bold text-slate-900 mt-1">Revisar Pedido e Enviar para o WhatsApp</h2>
+        </div>
+        <button type="button" onclick="closeCartModal()" class="text-slate-500 hover:opacity-75 text-2xl leading-none">&times;</button>
+      </div>
+      <div id="cartModalBody" class="flex-1 min-h-0 overflow-y-auto py-4 space-y-4 custom-scrollbar"></div>
+    </div>
+  </div>
+
+  <!-- MODAL MEUS PEDIDOS (CLIENTE) -->
+  <div id="myOrdersModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white border border-sky-200 rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-sky-200 flex items-center justify-between shrink-0">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Meus Pedidos — LabPeps</h2>
+          <p id="myOrdersSubtitle" class="text-xs text-slate-500"></p>
+        </div>
+        <button type="button" onclick="closeMyOrdersModal()" class="text-slate-500 hover:opacity-75 text-2xl leading-none">&times;</button>
+      </div>
+      <div id="myOrdersBody" class="flex-1 min-h-0 overflow-y-auto p-6 custom-scrollbar space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- MODAL PAINEL ADMINISTRATIVO -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white border border-sky-200 rounded-2xl max-w-6xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-sky-200 flex items-center justify-between gap-2 shrink-0">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Painel Administrativo — LabPeps</h2>
+          <p id="loggedAdminBanner" class="hidden text-xs text-emerald-600 font-medium"></p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" id="adminLogoutBtn" onclick="logoutAdmin()" class="hidden px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs">
+            Sair do Admin
+          </button>
+          <button type="button" onclick="closeAdminModal()" class="text-slate-500 hover:opacity-75 text-2xl leading-none">&times;</button>
+        </div>
+      </div>
+
+      <!-- Login Admin -->
+      <div id="adminLoginView" class="p-8 max-w-sm mx-auto w-full space-y-3">
+        <p class="text-sm text-slate-500 text-center">Entre com seu E-mail e Senha individual de Administrador.</p>
+        <div>
+          <label class="block text-xs text-slate-700 mb-1">E-mail do Administrador</label>
+          <input id="adminEmailInput" type="email" value="admin@labpeps.com" placeholder="admin@labpeps.com"
+            class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-4 py-2.5 text-sm outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-700 mb-1">Senha Individual</label>
+          <input id="adminPasswordInput" type="password" placeholder="Senha (inicial: admin123)"
+            class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-4 py-2.5 text-sm outline-none" />
+        </div>
+        <button type="button" onclick="loginAdmin()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm">
+          Acessar Painel
+        </button>
+      </div>
+
+      <!-- Conteúdo Admin Logado -->
+      <div id="adminDashboardView" class="hidden flex-1 min-h-0 flex flex-col overflow-hidden">
+        <div class="flex flex-wrap items-center border-b border-sky-200 px-4 sm:px-6 py-2 gap-1.5 sm:gap-2 bg-emerald-50/50 shrink-0">
+          <button type="button" onclick="switchAdminTab('stock_alerts')" id="tab-stock_alerts" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-emerald-600 bg-emerald-600 text-white transition">
+            🚨 Alerta Estoque ≤ 5 (<span id="adminLowStockBadgeCount">0</span>)
+          </button>
+          <button type="button" onclick="switchAdminTab('orders')" id="tab-orders" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 bg-white text-slate-600 hover:bg-emerald-50 transition">
+            📦 Pedidos & Faturamento (<span id="adminOrdersBadgeCount">0</span>)
+          </button>
+          <button type="button" onclick="switchAdminTab('products')" id="tab-products" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 bg-white text-slate-600 hover:bg-emerald-50 transition">
+            Cadastrar & Estoque (1 a 1)
+          </button>
+          <button type="button" onclick="switchAdminTab('bulk')" id="tab-bulk" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 bg-white text-slate-600 hover:bg-emerald-50 transition">
+            Cadastro em Lote (+100)
+          </button>
+          <button type="button" onclick="switchAdminTab('clients')" id="tab-clients" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 bg-white text-slate-600 hover:bg-emerald-50 transition">
+            Clientes Cadastrados (<span id="adminClientsBadgeCount">0</span>)
+          </button>
+          <button type="button" onclick="switchAdminTab('settings')" id="tab-settings" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 bg-white text-slate-600 hover:bg-emerald-50 transition">
+            📲 WhatsApp & Config Loja
+          </button>
+          <button type="button" onclick="switchAdminTab('admins')" id="tab-admins" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 bg-white text-slate-600 hover:bg-emerald-50 transition">
+            Admins & Auditoria
+          </button>
+        </div>
+
+        <div class="flex-1 min-h-0 overflow-y-auto p-6 custom-scrollbar space-y-6">
+          <!-- ABA ALERTA ESTOQUE <= 5 -->
+          <div id="view-stock_alerts" class="space-y-4">
+            <div class="bg-red-50 border border-red-200 text-red-950 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-bold text-sm">🚨 Aviso Automático de Estoque Baixo (5 peças ou menos)</h3>
+                <p class="text-xs opacity-90 mt-0.5">
+                  Sempre que qualquer peptídeo atingir <strong>5 peças ou menos</strong> em estoque (incluindo itens esgotados), ele aparece automaticamente aqui para reposição rápida.
+                </p>
+              </div>
+              <button type="button" onclick="switchAdminTab('products')" class="px-4 py-2 rounded-lg bg-sky-900 hover:bg-sky-800 text-white font-bold text-xs shrink-0">
+                + Cadastrar Novo Produto
+              </button>
+            </div>
+            <div id="adminLowStockList" class="space-y-3"></div>
+          </div>
+
+          <!-- ABA PEDIDOS RECEBIDOS & FATURAMENTO -->
+          <div id="view-orders" class="hidden space-y-5">
+            <div id="adminOrdersSummaryCards" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+
+            <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-bold text-slate-900 text-sm">Gestão de Pedidos Enviados pelo Carrinho</h3>
+                <p class="text-xs text-slate-500">Confirme o pagamento, atualize o código de rastreio ou cancele (o cancelamento devolve as peças automaticamente ao estoque).</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <select id="adminOrderStatusFilter" onchange="renderAdminOrders()" class="bg-sky-50/60 border border-sky-200 text-slate-900 rounded-lg px-3 py-2 text-xs">
+                  <option value="ALL">Todos os Pedidos</option>
+                  <option value="PENDING">Aguardando Pagamento (WPP)</option>
+                  <option value="PAID">Pagos / Enviados</option>
+                  <option value="CANCELLED">Cancelados</option>
+                </select>
+                <input id="adminOrderSearch" type="text" oninput="renderAdminOrders()" placeholder="Buscar pedido, cliente ou produto..."
+                  class="bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs w-full sm:w-64 outline-none" />
+              </div>
+            </div>
+
+            <div id="adminOrdersList" class="space-y-4"></div>
+          </div>
+
+          <!-- ABA PRODUTOS & ESTOQUE (1 A 1) -->
+          <div id="view-products" class="hidden space-y-6">
+            <div class="bg-sky-50/80 border border-sky-200 text-slate-800 rounded-xl p-4 space-y-1.5 text-xs">
+              <div class="flex items-center gap-2 text-sky-800 font-bold">
+                <span>📘 Cadastro de Peptídeos e Controle de Peças em Estoque — LabPeps</span>
+              </div>
+              <p class="text-slate-700 leading-relaxed">
+                Informe o <strong>Nome do Peptídeo</strong>, o <strong>Valor Unitário (R$)</strong> e a <strong>Quantidade em Estoque (peças)</strong>. A cada venda finalizada, o estoque é descontado automaticamente e você recebe alerta assim que restarem <strong>5 peças ou menos</strong>.
+              </p>
+            </div>
+
+            <form onsubmit="addSingleProduct(event)" class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                <div class="lg:col-span-2">
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">Nome do Peptídeo / Produto *</label>
+                  <input id="prodName" type="text" required placeholder="Ex: BPC-157 5mg"
+                    class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-sky-800 mb-1">Preço Unitário (R$) *</label>
+                  <input id="prodPrice" type="number" step="0.01" min="0.01" required placeholder="Ex: 350.00"
+                    class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-emerald-700 mb-1">Peças em Estoque *</label>
+                  <input id="prodStock" type="number" step="1" min="0" required placeholder="Ex: 20"
+                    class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">Categoria & Salvar</label>
+                  <div class="flex gap-2">
+                    <input id="prodCategory" type="text" placeholder="Ex: Peptídeos"
+                      class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
+                    <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shrink-0">
+                      Salvar
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </form>
+
+            <div class="overflow-x-auto border border-sky-200 rounded-xl">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-sky-50/80 text-slate-600 border-b border-sky-200">
+                  <tr>
+                    <th class="p-3">Peptídeo / Produto (A–Z)</th>
+                    <th class="p-3">Categoria</th>
+                    <th class="p-3">Preço Unitário</th>
+                    <th class="p-3">Estoque Atual</th>
+                    <th class="p-3 text-right">Gerenciar Estoque / Valor / Excluir</th>
+                  </tr>
+                </thead>
+                <tbody id="adminProductsTable" class="divide-y border-sky-200"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ABA CADASTRO EM LOTE -->
+          <div id="view-bulk" class="hidden space-y-4">
+            <div class="bg-sky-50/80 border border-sky-200 text-slate-800 rounded-xl p-4 space-y-2 text-xs">
+              <div class="flex items-center gap-2 text-sky-800 font-bold">
+                <span>📗 Instruções para Cadastro em Lote (+100 Produtos) — LabPeps</span>
+              </div>
+              <p class="text-slate-700">Coloque <strong>1 produto por linha</strong> separando os 4 campos por <strong>ponto e vírgula (<code>;</code>)</strong>:</p>
+              <p class="font-mono text-sky-900 bg-white p-2 rounded border border-sky-200">
+                Nome do Produto; Preço Unitário; Quantidade em Estoque; Categoria
+              </p>
+            </div>
+
+            <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4">
+              <h3 class="font-bold text-sm text-slate-900">Cole sua lista de produtos abaixo:</h3>
+              <textarea id="bulkInput" rows="9" placeholder="BPC-157 5mg; 350.00; 25; Peptídeos&#10;TB-500 5mg; 380.00; 15; Peptídeos&#10;Água Bacteriostática 30ml; 80.00; 40; Insumos"
+                class="w-full mt-3 bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl p-3 text-xs font-mono outline-none"></textarea>
+              <button type="button" onclick="importBulkProducts()" class="mt-3 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs">
+                Importar Todos os Produtos em Lote Agora
+              </button>
+            </div>
+          </div>
+
+          <!-- ABA CLIENTES CADASTRADOS -->
+          <div id="view-clients" class="hidden space-y-4">
+            <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-bold text-slate-900 text-sm">Base de Clientes Cadastrados na LabPeps</h3>
+                <p class="text-xs text-slate-500">Consulte nome, e-mail, WhatsApp e histórico de compras de cada cliente.</p>
+              </div>
+              <input id="adminClientSearch" type="text" oninput="renderAdminClients()" placeholder="Buscar cliente por nome, e-mail ou WhatsApp..."
+                class="bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3.5 py-2 text-xs w-full sm:w-72 outline-none" />
+            </div>
+            <div id="adminClientsList" class="space-y-3"></div>
+          </div>
+
+          <!-- ABA CONFIGURAÇÕES WHATSAPP & LOJA -->
+          <div id="view-settings" class="hidden max-w-2xl space-y-5">
+            <div class="bg-white border-2 border-emerald-400/70 shadow-sm rounded-xl p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-bold text-sm text-slate-900">📲 WhatsApp Oficial para Receber os Pedidos do Carrinho</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">
+                    Este número receberá automaticamente a lista completa dos produtos escolhidos pelo cliente ao clicar em <strong>"Finalizar Pedido no WhatsApp"</strong>.
+                  </p>
+                </div>
+                <span id="wppStatusBadge" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300">Verificando...</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp da LabPeps (com DDD) *</label>
+                  <input id="settingStoreWhatsapp" type="text" placeholder="Ex: 5511999998888"
+                    class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs font-mono outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Status de Vendas da Loja *</label>
+                  <select id="settingStoreOpen" class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs font-semibold">
+                    <option value="OPEN">● Loja ABERTA (Recebendo Pedidos)</option>
+                    <option value="CLOSED">● Loja PAUSADA (Somente Consulta)</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="button" onclick="saveSettings()" class="w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition shadow-sm">
+                Salvar Configurações da LabPeps (Exige Senha Admin)
+              </button>
+            </div>
+          </div>
+
+          <!-- ABA ADMINS & AUDITORIA -->
+          <div id="view-admins" class="hidden space-y-6">
+            <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4 space-y-3">
+              <div>
+                <h3 class="font-bold text-sm text-slate-900">Cadastrar Novo Administrador (LabPeps)</h3>
+                <p class="text-xs text-slate-500">Cada administrador terá login individual e suas ações ficarão registradas no log de auditoria.</p>
+              </div>
+              <form onsubmit="addNewAdmin(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <input id="newAdminName" type="text" required placeholder="Nome do Admin" class="bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs" />
+                <input id="newAdminEmail" type="email" required placeholder="E-mail do Admin" class="bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs" />
+                <input id="newAdminPass" type="password" required minlength="4" placeholder="Senha individual" class="bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs" />
+                <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs">
+                  + Cadastrar Admin
+                </button>
+              </form>
+
+              <div class="overflow-x-auto border border-sky-200 rounded-xl mt-3">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-sky-50/80 text-slate-600 border-b border-sky-200">
+                    <tr>
+                      <th class="p-3">Nome</th>
+                      <th class="p-3">E-mail</th>
+                      <th class="p-3">Cadastrado em</th>
+                      <th class="p-3 text-right">Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminsTableBody" class="divide-y border-sky-200"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl overflow-hidden">
+              <div class="px-4 py-3 border-b border-sky-200 bg-emerald-50/50">
+                <h3 class="font-bold text-sm text-slate-900">Registro de Auditoria (Alterações por Administrador)</h3>
+                <p class="text-xs text-slate-500">Histórico completo de cadastros, ajustes de estoque, valores e pedidos.</p>
+              </div>
+              <div class="overflow-x-auto max-h-80 custom-scrollbar">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-sky-50/80 text-slate-600 border-b border-sky-200 sticky top-0">
+                    <tr>
+                      <th class="p-3">Data / Hora</th>
+                      <th class="p-3">Administrador</th>
+                      <th class="p-3">Ação Realizada</th>
+                      <th class="p-3">Detalhes</th>
+                    </tr>
+                  </thead>
+                  <tbody id="auditLogsTableBody" class="divide-y border-sky-200"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK + Lógica Completa LabPeps -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc,
+      onSnapshot, query, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDbgu58V1xIGd8gIA6cEapnAczxu9qFcr4",
+      authDomain: "rateio-63ed4.firebaseapp.com",
+      projectId: "rateio-63ed4",
+      storageBucket: "rateio-63ed4.firebasestorage.app",
+      messagingSenderId: "228099568947",
+      appId: "1:228099568947:web:7c5bb0aae09e79449a3a46",
+      measurementId: "G-4WEKPE9HP0"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const COL = {
+      products: "labpeps_products",
+      orders: "labpeps_orders",
+      users: "labpeps_users",
+      admins: "labpeps_admins",
+      auditLogs: "labpeps_audit_logs",
+      config: "labpeps_config"
+    };
+
+    const BRAND_NAME = "LabPeps";
+    const STORAGE_PREFIX = "labpeps";
+    const LOW_STOCK_THRESHOLD = 5;
+
+    let products = [];
+    let orders = [];
+    let users = [];
+    let admins = [];
+    let auditLogs = [];
+    let storeConfig = {
+      storeWhatsapp: "",
+      storeStatus: "OPEN"
+    };
+
+    let cart = JSON.parse(localStorage.getItem(STORAGE_PREFIX + "_cart") || "{}");
+    let cardSelectedQty = {};
+
+    let currentUser = null;
+    let currentAdmin = null;
+
+    const formatBRL = (val) => Number(val || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const formatDateTime = (ms) => ms ? new Date(ms).toLocaleString("pt-BR") : "-";
+
+    function sortProductsAlphabetically(list) {
+      return [...list].sort((a, b) =>
+        (a.name || "").localeCompare((b.name || ""), "pt-BR", { sensitivity: "base" })
+      );
+    }
+
+    function isStorePausedNow() {
+      return storeConfig.storeStatus === "CLOSED";
+    }
+
+    function getStoreWhatsappNumber() {
+      const raw = (storeConfig.storeWhatsapp || "").replace(/\D/g, "");
+      if (!raw) return "";
+      return raw.startsWith("55") ? raw : `55${raw}`;
+    }
+
+    // --- TELA INICIAL / CADASTRO ---
+    function updateWelcomeGateVisibility() {
+      const gate = document.getElementById("welcomeGateScreen");
+      const mainApp = document.getElementById("mainAppContainer");
+      const canSeeCatalog = Boolean(currentUser || currentAdmin);
+
+      if (canSeeCatalog) {
+        gate.classList.add("hidden");
+        mainApp.classList.remove("hidden");
+      } else {
+        gate.classList.remove("hidden");
+        mainApp.classList.add("hidden");
+      }
+      updateStoreStatusUI();
+      updateCartUI();
+    }
+
+    function updateStoreStatusUI() {
+      const paused = isStorePausedNow();
+      const closedBadge = document.getElementById("storeClosedBadge");
+      const pausedBanner = document.getElementById("storePausedBanner");
+      const bypassBadge = document.getElementById("adminBypassBadge");
+
+      if (paused && !currentAdmin) {
+        if (closedBadge) closedBadge.classList.remove("hidden");
+        if (pausedBanner) pausedBanner.classList.remove("hidden");
+        if (bypassBadge) bypassBadge.classList.add("hidden");
+      } else {
+        if (closedBadge) closedBadge.classList.add("hidden");
+        if (pausedBanner) pausedBanner.classList.add("hidden");
+        if (paused && currentAdmin && bypassBadge) bypassBadge.classList.remove("hidden");
+        else if (bypassBadge) bypassBadge.classList.add("hidden");
+      }
+    }
+
+    window.switchGateAuthMode = function (mode) {
+      const isRegister = mode === "register";
+      document.getElementById("gateRegisterForm").classList.toggle("hidden", !isRegister);
+      document.getElementById("gateLoginForm").classList.toggle("hidden", isRegister);
+
+      const activeCls = "text-sm font-bold text-sky-800 border-b-2 border-emerald-600 pb-1";
+      const inactiveCls = "text-sm font-bold text-slate-400 hover:text-slate-700 pb-1";
+
+      document.getElementById("gateTabRegister").className = isRegister ? activeCls : inactiveCls;
+      document.getElementById("gateTabLogin").className = !isRegister ? activeCls : inactiveCls;
+    };
+
+    window.handleGateRegister = async function (e) {
+      e.preventDefault();
+      const name = document.getElementById("gateRegName").value.trim();
+      const email = document.getElementById("gateRegEmail").value.trim().toLowerCase();
+      const phone = document.getElementById("gateRegPhone").value.replace(/\D/g, "");
+      const password = document.getElementById("gateRegPassword").value;
+
+      if (phone.length < 10) {
+        alert("Informe um telefone/WhatsApp válido com DDD.");
+        return;
+      }
+      if (users.some(u => (u.email || "").toLowerCase() === email)) {
+        alert("Este e-mail já está cadastrado. Entre na aba 'Já tenho conta'.");
+        switchGateAuthMode("login");
+        return;
+      }
+
+      const newUserRef = await addDoc(collection(db, COL.users), {
+        name,
+        email,
+        phone,
+        password,
+        createdAtMs: Date.now(),
+        createdAt: serverTimestamp()
+      });
+
+      currentUser = { id: newUserRef.id, name, email, phone, password };
+      localStorage.setItem(STORAGE_PREFIX + "_user_id", newUserRef.id);
+      document.getElementById("gateRegisterForm").reset();
+      updateClientHeaderUI();
+      updateWelcomeGateVisibility();
+    };
+
+    window.handleGateLogin = function (e) {
+      e.preventDefault();
+      const email = document.getElementById("gateLoginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("gateLoginPassword").value;
+
+      const found = users.find(u => (u.email || "").toLowerCase() === email && u.password === password);
+      if (!found) {
+        alert("E-mail ou senha inválidos.");
+        return;
+      }
+
+      currentUser = found;
+      localStorage.setItem(STORAGE_PREFIX + "_user_id", found.id);
+      document.getElementById("gateLoginForm").reset();
+      updateClientHeaderUI();
+      updateWelcomeGateVisibility();
+    };
+
+    window.logoutClient = function () {
+      currentUser = null;
+      localStorage.removeItem(STORAGE_PREFIX + "_user_id");
+      updateClientHeaderUI();
+      updateWelcomeGateVisibility();
+    };
+
+    function updateClientHeaderUI() {
+      const ordersBtn = document.getElementById("headerMyOrdersBtn");
+      const logoutBtn = document.getElementById("headerLogoutBtn");
+      const bar = document.getElementById("loggedClientBar");
+
+      if (!currentUser) {
+        ordersBtn.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+        bar.classList.add("hidden");
+        return;
+      }
+
+      const userOrders = orders.filter(o =>
+        (o.userId && o.userId === currentUser.id) ||
+        (o.clientEmail && o.clientEmail.toLowerCase() === (currentUser.email || "").toLowerCase())
+      );
+
+      ordersBtn.classList.remove("hidden");
+      logoutBtn.classList.remove("hidden");
+      bar.classList.remove("hidden");
+
+      document.getElementById("headerOrderCount").textContent = userOrders.length;
+      document.getElementById("loggedClientOrdersCount").textContent = userOrders.length;
+      document.getElementById("loggedClientName").textContent = currentUser.name;
+      document.getElementById("loggedClientPhoneBadge").textContent = `WhatsApp: ${currentUser.phone || "-"}`;
+    }
+
+    // --- AUDITORIA & SEGURANÇA ADMIN ---
+    async function logAdminAudit(action, details) {
+      if (!currentAdmin) return;
+      await addDoc(collection(db, COL.auditLogs), {
+        adminId: currentAdmin.id,
+        adminName: currentAdmin.name,
+        adminEmail: currentAdmin.email,
+        action,
+        details,
+        createdAtMs: Date.now(),
+        createdAt: serverTimestamp()
+      });
+    }
+
+    function verifyCurrentAdminPassword() {
+      if (!currentAdmin) {
+        alert("Sessão de administrador expirada. Faça login novamente.");
+        return false;
+      }
+      const typed = prompt(`Admin [${currentAdmin.name}], digite sua senha individual para confirmar:`);
+      if (typed === null) return false;
+      if (typed !== currentAdmin.password) {
+        alert("Senha incorreta! Operação bloqueada.");
+        return false;
+      }
+      return true;
+    }
+
+    // --- MODAIS ---
+    window.openCartModal = () => {
+      renderCartModal();
+      document.getElementById("cartModal").classList.remove("hidden");
+    };
+    window.closeCartModal = () => document.getElementById("cartModal").classList.add("hidden");
+    window.openMyOrdersModal = () => {
+      renderMyOrders();
+      document.getElementById("myOrdersModal").classList.remove("hidden");
+    };
+    window.closeMyOrdersModal = () => document.getElementById("myOrdersModal").classList.add("hidden");
+    window.openAdminModal = () => document.getElementById("adminModal").classList.remove("hidden");
+    window.closeAdminModal = () => document.getElementById("adminModal").classList.add("hidden");
+
+    // --- CARRINHO & CONTROLE DE ESTOQUE ---
+    function saveCartState() {
+      localStorage.setItem(STORAGE_PREFIX + "_cart", JSON.stringify(cart));
+      updateCartUI();
+    }
+
+    function getCartSummary() {
+      const items = [];
+      let totalPieces = 0;
+      let totalAmount = 0;
+      let hasStockIssue = false;
+
+      Object.entries(cart).forEach(([productId, qty]) => {
+        const count = Number(qty || 0);
+        if (count <= 0) return;
+        const p = products.find(item => item.id === productId);
+        if (!p) return;
+
+        const stock = Number(p.stock || 0);
+        const exceedsStock = count > stock;
+        if (exceedsStock) hasStockIssue = true;
+
+        const subtotal = Number(p.price || 0) * count;
+        totalPieces += count;
+        totalAmount += subtotal;
+
+        items.push({
+          product: p,
+          qty: count,
+          stock,
+          exceedsStock,
+          subtotal
+        });
+      });
+
+      return { items, totalPieces, totalAmount, hasStockIssue };
+    }
+
+    function updateCartUI() {
+      const { totalPieces, totalAmount } = getCartSummary();
+      const headerBadge = document.getElementById("headerCartCount");
+      const floatingBar = document.getElementById("floatingCartBar");
+      const canSeeCatalog = Boolean(currentUser || currentAdmin);
+      const paused = isStorePausedNow() && !currentAdmin;
+
+      if (headerBadge) headerBadge.textContent = totalPieces;
+
+      if (floatingBar) {
+        if (totalPieces > 0 && canSeeCatalog && !paused) {
+          floatingBar.classList.remove("hidden");
+          document.getElementById("floatingCartPieces").textContent = totalPieces;
+          document.getElementById("floatingCartTotal").textContent = formatBRL(totalAmount);
+        } else {
+          floatingBar.classList.add("hidden");
+        }
+      }
+    }
+
+    window.changeCardQty = function (productId, delta) {
+      if (isStorePausedNow() && !currentAdmin) return;
+      const p = products.find(item => item.id === productId);
+      if (!p) return;
+      const stock = Number(p.stock || 0);
+      const alreadyInCart = Number(cart[productId] || 0);
+      const maxAddable = Math.max(1, stock - alreadyInCart);
+
+      const current = cardSelectedQty[productId] || 1;
+      const next = Math.min(maxAddable, Math.max(1, current + delta));
+      cardSelectedQty[productId] = next;
+
+      const qtyEl = document.getElementById(`card-qty-${productId}`);
+      const btnTotalEl = document.getElementById(`card-btn-total-${productId}`);
+      if (qtyEl) qtyEl.textContent = next;
+      if (btnTotalEl) btnTotalEl.textContent = formatBRL(Number(p.price || 0) * next);
+    };
+
+    window.addToCart = function (productId) {
+      if (isStorePausedNow() && !currentAdmin) {
+        alert("A loja está temporariamente pausada para novos pedidos.");
+        return;
+      }
+      const p = products.find(item => item.id === productId);
+      if (!p) return;
+
+      const stock = Number(p.stock || 0);
+      const alreadyInCart = Number(cart[productId] || 0);
+      const qtyToAdd = cardSelectedQty[productId] || 1;
+
+      if (stock <= 0 || alreadyInCart + qtyToAdd > stock) {
+        alert(`Estoque insuficiente para "${p.name}". Disponível no momento: ${stock} peça(s).`);
+        return;
+      }
+
+      cart[productId] = alreadyInCart + qtyToAdd;
+      cardSelectedQty[productId] = 1;
+
+      saveCartState();
+      renderCatalog();
+    };
+
+    window.updateCartItemQty = function (productId, delta) {
+      const p = products.find(item => item.id === productId);
+      const stock = p ? Number(p.stock || 0) : 0;
+      const current = Number(cart[productId] || 0);
+      const next = current + delta;
+
+      if (delta > 0 && next > stock) {
+        alert(`Estoque máximo atingido para "${p?.name || 'este produto'}" (${stock} peça(s) disponíveis).`);
+        return;
+      }
+
+      if (next <= 0) delete cart[productId];
+      else cart[productId] = next;
+      saveCartState();
+      renderCatalog();
+      renderCartModal();
+    };
+
+    window.removeCartItem = function (productId) {
+      delete cart[productId];
+      saveCartState();
+      renderCatalog();
+      renderCartModal();
+    };
+
+    window.renderCartModal = function () {
+      const body = document.getElementById("cartModalBody");
+      if (!body) return;
+
+      const summary = getCartSummary();
+      const paused = isStorePausedNow() && !currentAdmin;
+      const waNumber = getStoreWhatsappNumber();
+
+      if (summary.items.length === 0) {
+        body.innerHTML = `
+          <div class="text-center py-10 space-y-3">
+            <p class="text-4xl">🛒</p>
+            <p class="text-sm font-bold text-slate-900">Seu carrinho da ${BRAND_NAME} está vazio</p>
+            <p class="text-xs text-slate-500 max-w-sm mx-auto">
+              Escolha os peptídeos desejados no catálogo e clique em <strong>"Finalizar Pedido no WhatsApp"</strong> para enviar sua lista diretamente ao nosso atendimento.
+            </p>
+            <div class="flex flex-wrap justify-center gap-2 pt-2">
+              <button type="button" onclick="closeCartModal()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
+                Voltar ao Catálogo
+              </button>
+              <button type="button" onclick="closeCartModal(); openMyOrdersModal();" class="px-5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold">
+                Ver Meus Pedidos
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      body.innerHTML = `
+        ${!waNumber ? `
+          <div class="bg-amber-50 border border-amber-300 text-amber-950 rounded-xl p-3.5 text-xs">
+            ⚠️ <strong>Atenção:</strong> O número de WhatsApp oficial da loja ainda não foi configurado no Painel Administrativo.
+          </div>
+        ` : ''}
+
+        ${summary.hasStockIssue ? `
+          <div class="bg-red-50 border border-red-300 text-red-900 rounded-xl p-3.5 text-xs">
+            🚨 Um ou mais itens no carrinho excedem o estoque atual disponível. Ajuste a quantidade antes de finalizar.
+          </div>
+        ` : ''}
+
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+            <span>Produtos selecionados (${summary.items.length})</span>
+            <span>Total de peças: <strong class="text-slate-900">${summary.totalPieces} un.</strong></span>
+          </div>
+
+          ${summary.items.map(({ product: p, qty, stock, exceedsStock, subtotal }) => `
+            <div class="bg-white border ${exceedsStock ? 'border-red-400' : 'border-sky-200/80'} shadow-sm rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-0.5">
+                <div class="flex items-center gap-2">
+                  ${p.category ? `<span class="text-[10px] font-semibold text-sky-800 uppercase">${p.category}</span>` : ''}
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded ${stock <= LOW_STOCK_THRESHOLD ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
+                    Estoque: ${stock} un.
+                  </span>
+                </div>
+                <h4 class="font-bold text-slate-900 text-sm">${p.name}</h4>
+                <p class="text-xs text-slate-500">
+                  Valor unitário: <strong class="text-slate-900">${formatBRL(p.price)}</strong> •
+                  Subtotal (${qty}x): <strong class="text-emerald-700">${formatBRL(subtotal)}</strong>
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between sm:justify-end gap-3">
+                <div class="inline-flex items-center bg-sky-50/60 border border-sky-200 text-slate-900 rounded-lg overflow-hidden">
+                  <button type="button" onclick="updateCartItemQty('${p.id}', -1)" class="px-2.5 py-1 text-slate-600 font-bold text-sm">-</button>
+                  <span class="px-3 py-1 text-xs font-extrabold text-slate-900">${qty}</span>
+                  <button type="button" onclick="updateCartItemQty('${p.id}', 1)" ${qty >= stock ? 'disabled' : ''} class="px-2.5 py-1 ${qty >= stock ? 'opacity-30 cursor-not-allowed' : 'text-sky-800'} font-bold text-sm">+</button>
+                </div>
+                <button type="button" onclick="removeCartItem('${p.id}')" class="text-xs text-red-500 hover:text-red-600 font-semibold px-2 py-1">
+                  Remover
+                </button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-3.5 space-y-2">
+          <label class="block text-xs font-semibold text-slate-700">Observação ou Cidade/CEP para cálculo de frete (opcional):</label>
+          <input id="cartCustomerNote" type="text" placeholder="Ex: CEP 01001-000 / Pagamento via PIX..."
+            class="w-full bg-white border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
+        </div>
+
+        <div class="bg-white border-2 border-emerald-400/70 shadow-sm rounded-2xl p-4 space-y-2 text-xs sm:text-sm">
+          <div class="flex justify-between text-slate-500">
+            <span>Quantidade total de peças:</span>
+            <strong class="text-slate-900">${summary.totalPieces} unidade(s)</strong>
+          </div>
+          <div class="flex justify-between border-t border-sky-200 pt-2 items-center">
+            <span class="font-bold text-slate-900">VALOR TOTAL DOS PRODUTOS:</span>
+            <span class="text-lg sm:text-xl font-extrabold text-emerald-600">${formatBRL(summary.totalAmount)}</span>
+          </div>
+          <p class="text-[11px] text-slate-500 pt-0.5 leading-relaxed">
+            * Ao clicar no botão abaixo, seu pedido será registrado no sistema (reservando as peças do estoque) e você será redirecionado automaticamente ao <strong>WhatsApp da LabPeps</strong> com a lista completa para finalizar o pagamento e o envio.
+          </p>
+        </div>
+
+        <button type="button" id="confirmWhatsappCheckoutBtn" onclick="submitWhatsappCheckout()" ${(paused || summary.hasStockIssue || !waNumber) ? 'disabled' : ''}
+          class="${(!paused && !summary.hasStockIssue && waNumber)
+            ? 'w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-md cursor-pointer flex items-center justify-center gap-2'
+            : 'w-full py-3.5 rounded-xl bg-slate-300 text-slate-500 font-bold text-sm cursor-not-allowed'
+          }">
+          ${paused
+            ? 'Loja temporariamente pausada'
+            : !waNumber
+            ? 'WhatsApp da loja não configurado pelo Admin'
+            : `📲 Finalizar Pedido no WhatsApp (${formatBRL(summary.totalAmount)})`
+          }
+        </button>
+      `;
+    };
+
+    window.submitWhatsappCheckout = async function () {
+      if (isStorePausedNow() && !currentAdmin) {
+        alert("A loja está temporariamente pausada para novos pedidos.");
+        return;
+      }
+
+      const summary = getCartSummary();
+      if (summary.items.length === 0) return;
+
+      if (summary.hasStockIssue) {
+        alert("Um ou mais itens ultrapassam o estoque disponível. Ajuste as quantidades no carrinho.");
+        return;
+      }
+
+      const waNumber = getStoreWhatsappNumber();
+      if (!waNumber) {
+        alert("O WhatsApp da loja ainda não foi configurado pelo administrador.");
+        return;
+      }
+
+      const clientName = currentUser ? currentUser.name : (currentAdmin ? `Admin (${currentAdmin.name})` : "Cliente");
+      const clientEmail = currentUser ? currentUser.email : (currentAdmin ? currentAdmin.email : "-");
+      const clientPhone = currentUser ? currentUser.phone : "-";
+      const note = (document.getElementById("cartCustomerNote")?.value || "").trim();
+
+      const btn = document.getElementById("confirmWhatsappCheckoutBtn");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Registrando pedido e abrindo WhatsApp...";
+      }
+
+      try {
+        const orderCode = `LP-${String(Date.now()).slice(-6)}`;
+        const nowMs = Date.now();
+
+        const orderItems = summary.items.map(({ product: p, qty, subtotal }) => ({
+          productId: p.id,
+          productName: p.name,
+          unitPrice: Number(p.price || 0),
+          qty,
+          subtotal
+        }));
+
+        // 1. Grava o pedido no Firestore
+        await addDoc(collection(db, COL.orders), {
+          orderCode,
+          userId: currentUser ? currentUser.id : "",
+          clientName,
+          clientEmail,
+          clientWhatsapp: clientPhone,
+          items: orderItems,
+          totalPieces: summary.totalPieces,
+          totalAmount: summary.totalAmount,
+          note,
+          status: "PENDING",
+          trackingInfo: "",
+          createdAtMs: nowMs,
+          createdAt: serverTimestamp()
+        });
+
+        // 2. Desconta o estoque de cada produto vendido
+        for (const { product: p, qty } of summary.items) {
+          const freshProd = products.find(item => item.id === p.id) || p;
+          const currentStock = Number(freshProd.stock || 0);
+          const newStock = Math.max(0, currentStock - qty);
+          await updateDoc(doc(db, COL.products, p.id), {
+            stock: newStock,
+            updatedAtMs: nowMs
+          });
+        }
+
+        // 3. Monta a mensagem estruturada para o WhatsApp
+        const itemsLines = orderItems
+          .map(it => `• ${it.qty}x *${it.productName}* — ${formatBRL(it.unitPrice)} un. = *${formatBRL(it.subtotal)}*`)
+          .join("
+");
+
+        let waText = `Olá *${BRAND_NAME}*! Gostaria de finalizar meu pedido:
+
+`;
+        waText += `*Pedido:* #${orderCode}
+`;
+        waText += `*Cliente:* ${clientName}
+`;
+        if (clientPhone && clientPhone !== "-") waText += `*WhatsApp:* ${clientPhone}
+`;
+        if (clientEmail && clientEmail !== "-") waText += `*E-mail:* ${clientEmail}
+`;
+        waText += `
+*Lista de Produtos:*
+${itemsLines}
+
+`;
+        waText += `*Total de Peças:* ${summary.totalPieces} un.
+`;
+        waText += `*Valor Total:* *${formatBRL(summary.totalAmount)}*
+`;
+        if (note) waText += `*Observação / CEP:* ${note}
+`;
+        waText += `
+Aguardo as instruções para pagamento e envio!`;
+
+        const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}`;
+
+        cart = {};
+        saveCartState();
+        closeCartModal();
+        renderCatalog();
+
+        window.open(waUrl, "_blank");
+      } catch (err) {
+        alert("Erro ao finalizar pedido: " + err.message);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    };
+
+    // --- CATÁLOGO (ORDEM ALFABÉTICA + ESTOQUE) ---
+    function updateCategoryDropdown() {
+      const select = document.getElementById("categoryFilter");
+      const current = select.value;
+      const cats = [...new Set(products.map(p => p.category).filter(Boolean))].sort((a, b) =>
+        a.localeCompare(b, "pt-BR", { sensitivity: "base" })
+      );
+      select.innerHTML = `<option value="ALL">Todas as Categorias (${products.length})</option>` +
+        cats.map(c => `<option value="${c}">${c}</option>`).join("");
+      if (cats.includes(current)) select.value = current;
+    }
+
+    window.renderCatalog = function () {
+      const search = document.getElementById("searchInput").value.toLowerCase().trim();
+      const cat = document.getElementById("categoryFilter").value;
+      const stockFilter = document.getElementById("stockFilter").value;
+      const grid = document.getElementById("productsGrid");
+      const empty = document.getElementById("emptyState");
+      const paused = isStorePausedNow() && !currentAdmin;
+
+      const sortedList = sortProductsAlphabetically(products);
+      const filtered = sortedList.filter(p => {
+        const stock = Number(p.stock || 0);
+        if (search && !p.name.toLowerCase().includes(search) && !(p.category || "").toLowerCase().includes(search)) return false;
+        if (cat !== "ALL" && p.category !== cat) return false;
+        if (stockFilter === "IN_STOCK" && stock <= 0) return false;
+        if (stockFilter === "LAST_UNITS" && (stock <= 0 || stock > LOW_STOCK_THRESHOLD)) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      grid.innerHTML = filtered.map(p => {
+        const stock = Number(p.stock || 0);
+        const outOfStock = stock <= 0;
+        const isLowStock = stock > 0 && stock <= LOW_STOCK_THRESHOLD;
+        const inCartQty = Number(cart[p.id] || 0);
+        const remainingToAdd = Math.max(0, stock - inCartQty);
+        const selectedQty = Math.min(Math.max(1, remainingToAdd), cardSelectedQty[p.id] || 1);
+        const subtotal = Number(p.price || 0) * selectedQty;
+        const disableBuy = paused || outOfStock || remainingToAdd <= 0;
+
+        return `
+          <div class="bg-white border border-sky-200/80 shadow-sm ${inCartQty > 0 ? 'ring-2 ring-emerald-400' : ''} ${outOfStock ? 'opacity-75' : ''} rounded-2xl p-5 flex flex-col justify-between space-y-4 transition">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-sky-200">
+                ${outOfStock ? `
+                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-red-100 text-red-800 border border-red-200">
+                    ✕ Esgotado
+                  </span>
+                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">
+                    0 peças
+                  </span>
+                ` : isLowStock ? `
+                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 border border-amber-300">
+                    🔥 Últimas unidades!
+                  </span>
+                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-900 border border-amber-200">
+                    Restam ${stock} pç(s)
+                  </span>
+                ` : `
+                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    ✓ Pronta Entrega
+                  </span>
+                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-sky-50 text-sky-900 border border-sky-200">
+                    ${stock} em estoque
+                  </span>
+                `}
+              </div>
+
+              ${inCartQty > 0 ? `
+                <div class="mt-2.5">
+                  <span class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded bg-emerald-600 text-white">
+                    🛒 ${inCartQty} un. no carrinho
+                  </span>
+                </div>
+              ` : ''}
+
+              <div class="mt-3">
+                ${p.category ? `<span class="text-[11px] text-sky-800 font-semibold uppercase tracking-wider">${p.category}</span>` : ''}
+                <h3 class="font-bold text-slate-900 text-base leading-snug mt-0.5">${p.name}</h3>
+              </div>
+
+              <div class="mt-3.5 bg-emerald-50/50 p-3.5 rounded-xl border border-sky-200 flex items-center justify-between">
+                <span class="text-xs text-slate-500 font-medium">Valor Unitário:</span>
+                <span class="font-extrabold text-sky-900 text-lg">${formatBRL(p.price)}</span>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="bg-emerald-50/50 border border-sky-200 rounded-xl p-2.5 flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-700">Quantidade:</span>
+                <div class="inline-flex items-center bg-sky-50/60 border border-sky-200 text-slate-900 rounded-lg overflow-hidden">
+                  <button type="button" onclick="changeCardQty('${p.id}', -1)" ${disableBuy ? 'disabled' : ''}
+                    class="px-3 py-1 ${disableBuy ? 'opacity-30 cursor-not-allowed' : 'text-slate-700'} font-extrabold text-sm transition">-</button>
+                  <span id="card-qty-${p.id}" class="px-3.5 py-1 text-xs font-extrabold text-slate-900 min-w-[2rem] text-center">${outOfStock ? 0 : selectedQty}</span>
+                  <button type="button" onclick="changeCardQty('${p.id}', 1)" ${disableBuy ? 'disabled' : ''}
+                    class="px-3 py-1 ${disableBuy ? 'opacity-30 cursor-not-allowed' : 'text-sky-800'} font-extrabold text-sm transition">+</button>
+                </div>
+              </div>
+
+              <button type="button" onclick="addToCart('${p.id}')" ${disableBuy ? 'disabled' : ''}
+                class="${disableBuy
+                  ? 'w-full py-2.5 rounded-xl font-semibold text-xs bg-slate-200 text-slate-500 cursor-not-allowed'
+                  : 'w-full py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'
+                }">
+                ${paused
+                  ? '⏸ Loja Pausada'
+                  : outOfStock
+                  ? 'Produto Esgotado'
+                  : remainingToAdd <= 0
+                  ? 'Limite do estoque já no carrinho'
+                  : `+ Adicionar ao Carrinho (<span id="card-btn-total-${p.id}">${formatBRL(subtotal)}</span>)`
+                }
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    };
+
+    // --- MEUS PEDIDOS (CLIENTE) ---
+    function renderMyOrders() {
+      const container = document.getElementById("myOrdersBody");
+      if (!container || !currentUser) return;
+
+      document.getElementById("myOrdersSubtitle").textContent = `${currentUser.name} • ${currentUser.email} • WhatsApp: ${currentUser.phone}`;
+
+      const userOrders = orders
+        .filter(o =>
+          (o.userId && o.userId === currentUser.id) ||
+          (o.clientEmail && o.clientEmail.toLowerCase() === (currentUser.email || "").toLowerCase())
+        )
+        .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+
+      if (userOrders.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-8 text-center text-xs text-slate-500 space-y-2">
+            <p class="text-base font-bold text-slate-900">Você ainda não realizou nenhum pedido na ${BRAND_NAME}</p>
+            <p>Escolha seus peptídeos no catálogo e finalize pelo carrinho para acompanhar tudo por aqui.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const waNumber = getStoreWhatsappNumber();
+
+      container.innerHTML = userOrders.map(o => {
+        const statusBadge = o.status === "PAID"
+          ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-[11px]">✅ Pago / Confirmado</span>`
+          : o.status === "CANCELLED"
+          ? `<span class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 border border-red-200 font-bold text-[11px]">✕ Cancelado</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 font-bold text-[11px]">📲 Enviado p/ WhatsApp (Aguardando)</span>`;
+
+        const itemsList = (o.items || []).map(it =>
+          `<li class="flex justify-between text-xs py-1 border-b border-sky-100 last:border-0">
+            <span><strong>${it.qty}x</strong> ${it.productName}</span>
+            <span class="font-semibold text-slate-900">${formatBRL(it.subtotal)}</span>
+          </li>`
+        ).join("");
+
+        const resendMsg = encodeURIComponent(`Olá ${BRAND_NAME}! Gostaria de acompanhar meu pedido *#${o.orderCode}* no valor de *${formatBRL(o.totalAmount)}*.`);
+
+        return `
+          <div class="bg-white border border-sky-200/80 shadow-sm rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sky-200 pb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono font-extrabold text-xs px-2.5 py-0.5 rounded bg-sky-900 text-white">#${o.orderCode}</span>
+                ${statusBadge}
+                <span class="text-xs text-slate-500">${formatDateTime(o.createdAtMs)}</span>
+              </div>
+              <div class="text-right">
+                <span class="text-xs text-slate-500">Total:</span>
+                <strong class="text-base font-extrabold text-emerald-700 ml-1">${formatBRL(o.totalAmount)}</strong>
+              </div>
+            </div>
+
+            <ul class="space-y-0.5">${itemsList}</ul>
+
+            ${o.trackingInfo ? `
+              <div class="bg-sky-50/80 border border-sky-200 rounded-xl p-3 text-xs space-y-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-sky-800 block">📦 Rastreio & Envio</span>
+                <p class="font-semibold text-slate-900 whitespace-pre-line">${o.trackingInfo}</p>
+              </div>
+            ` : ''}
+
+            ${waNumber && o.status !== "CANCELLED" ? `
+              <div class="pt-1 flex justify-end">
+                <a href="https://wa.me/${waNumber}?text=${resendMsg}" target="_blank"
+                  class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs">
+                  📲 Falar sobre este pedido no WhatsApp
+                </a>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join("");
+    }
+
+    // --- ALERTA DE ESTOQUE BAIXO (<= 5 UNIDADES) ---
+    function updateLowStockAlertsUI() {
+      const lowStockProducts = sortProductsAlphabetically(products).filter(p => Number(p.stock || 0) <= LOW_STOCK_THRESHOLD);
+      const count = lowStockProducts.length;
+
+      const dot = document.getElementById("headerLowStockDot");
+      const badge = document.getElementById("adminLowStockBadgeCount");
+      const topBanner = document.getElementById("adminLowStockTopBanner");
+      const topText = document.getElementById("adminLowStockTopText");
+
+      if (badge) badge.textContent = count;
+
+      if (count > 0 && currentAdmin) {
+        if (dot) dot.classList.remove("hidden");
+        if (topBanner) topBanner.classList.remove("hidden");
+        if (topText) {
+          const namesPreview = lowStockProducts.slice(0, 4).map(p => `${p.name} (${Number(p.stock || 0)} un.)`).join(", ");
+          topText.textContent = `${count} produto(s) com 5 ou menos peças: ${namesPreview}${count > 4 ? '...' : ''}`;
+        }
+      } else {
+        if (dot) dot.classList.add("hidden");
+        if (topBanner) topBanner.classList.add("hidden");
+      }
+
+      renderAdminLowStockList();
+    }
+
+    window.renderAdminLowStockList = function () {
+      const container = document.getElementById("adminLowStockList");
+      if (!container) return;
+
+      const lowStockProducts = sortProductsAlphabetically(products)
+        .filter(p => Number(p.stock || 0) <= LOW_STOCK_THRESHOLD)
+        .sort((a, b) => Number(a.stock || 0) - Number(b.stock || 0));
+
+      if (lowStockProducts.length === 0) {
+        container.innerHTML = `
+          <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl p-6 text-center text-xs font-semibold">
+            ✅ Estoque saudável! Nenhum produto está com 5 peças ou menos no momento.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = lowStockProducts.map(p => {
+        const stock = Number(p.stock || 0);
+        const isZero = stock <= 0;
+        return `
+          <div class="bg-white border-2 ${isZero ? 'border-red-400' : 'border-amber-400'} shadow-sm rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${isZero ? 'bg-red-600 text-white' : 'bg-amber-100 text-amber-900 border border-amber-300'}">
+                  ${isZero ? '🚨 ESGOTADO (0 peças)' : `⚠️ Restam apenas ${stock} peça(s)`}
+                </span>
+                ${p.category ? `<span class="text-[11px] text-slate-500 font-semibold">${p.category}</span>` : ''}
+              </div>
+              <h4 class="font-bold text-slate-900 text-sm">${p.name}</h4>
+              <p class="text-xs text-slate-500">Preço unitário: <strong class="text-slate-900">${formatBRL(p.price)}</strong></p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="quickAddStock('${p.id}', '${p.name.replace(/'/g, "")}', ${stock}, 10)"
+                class="px-3 py-2 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-300 font-bold text-xs">
+                +10 Peças
+              </button>
+              <button type="button" onclick="editProductStock('${p.id}', '${p.name.replace(/'/g, "")}', ${stock})"
+                class="px-3.5 py-2 rounded-lg bg-sky-900 hover:bg-sky-800 text-white font-bold text-xs">
+                Definir Estoque Manual
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    };
+
+    // --- ADMIN LOGIN & ABAS ---
+    window.loginAdmin = async function () {
+      const email = document.getElementById("adminEmailInput").value.trim().toLowerCase();
+      const pass = document.getElementById("adminPasswordInput").value;
+
+      let found = admins.find(a => (a.email || "").toLowerCase() === email && a.password === pass);
+
+      if (!found && admins.length === 0 && email === "admin@labpeps.com" && pass === "admin123") {
+        try {
+          const docRef = await addDoc(collection(db, COL.admins), {
+            name: "Admin Principal",
+            email: "admin@labpeps.com",
+            password: "admin123",
+            isMaster: true,
+            createdAtMs: Date.now()
+          });
+          found = { id: docRef.id, name: "Admin Principal", email: "admin@labpeps.com", password: "admin123" };
+        } catch (err) {
+          alert("Erro de permissão no Firestore! Verifique as Regras do Firebase.");
+          return;
+        }
+      }
+
+      if (!found) {
+        alert("E-mail ou senha de administrador inválidos!");
+        return;
+      }
+
+      currentAdmin = found;
+      localStorage.setItem(STORAGE_PREFIX + "_admin_id", found.id);
+      updateAdminHeaderState();
+      updateLowStockAlertsUI();
+      updateWelcomeGateVisibility();
+      renderCatalog();
+      renderAdminOrders();
+      renderAdminProducts();
+      renderAdminClients();
+      renderAdminsAndAudit();
+    };
+
+    window.logoutAdmin = function () {
+      currentAdmin = null;
+      localStorage.removeItem(STORAGE_PREFIX + "_admin_id");
+      updateAdminHeaderState();
+      updateLowStockAlertsUI();
+      updateWelcomeGateVisibility();
+      renderCatalog();
+    };
+
+    function updateAdminHeaderState() {
+      const loginView = document.getElementById("adminLoginView");
+      const dashView = document.getElementById("adminDashboardView");
+      const banner = document.getElementById("loggedAdminBanner");
+      const logoutBtn = document.getElementById("adminLogoutBtn");
+
+      if (!currentAdmin) {
+        loginView.classList.remove("hidden");
+        dashView.classList.add("hidden");
+        banner.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+        return;
+      }
+
+      loginView.classList.add("hidden");
+      dashView.classList.remove("hidden");
+      banner.classList.remove("hidden");
+      logoutBtn.classList.remove("hidden");
+      banner.textContent = `Admin ${BRAND_NAME} ativo: ${currentAdmin.name} (${currentAdmin.email})`;
+    }
+
+    window.switchAdminTab = function (tab) {
+      document.querySelectorAll(".admin-tab").forEach(el => {
+        el.className = "admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 bg-white text-slate-600 hover:bg-emerald-50 transition";
+      });
+      const activeTabEl = document.getElementById(`tab-${tab}`);
+      if (activeTabEl) {
+        activeTabEl.className = "admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-emerald-600 bg-emerald-600 text-white transition";
+      }
+
+      ["stock_alerts", "orders", "products", "bulk", "clients", "settings", "admins"].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle("hidden", v !== tab);
+      });
+
+      if (tab === "stock_alerts") renderAdminLowStockList();
+      if (tab === "orders") renderAdminOrders();
+      if (tab === "products") renderAdminProducts();
+      if (tab === "clients") renderAdminClients();
+      if (tab === "admins") renderAdminsAndAudit();
+    };
+
+    // --- CRUD PRODUTOS & ESTOQUE ---
+    window.addSingleProduct = async function (e) {
+      e.preventDefault();
+      const name = document.getElementById("prodName").value.trim();
+      const price = Number(document.getElementById("prodPrice").value);
+      const stock = parseInt(document.getElementById("prodStock").value, 10);
+      const category = document.getElementById("prodCategory").value.trim() || "Peptídeos";
+
+      if (!name || isNaN(price) || price <= 0 || isNaN(stock) || stock < 0) {
+        alert("Preencha corretamente o nome, preço unitário e peças em estoque.");
+        return;
+      }
+
+      await addDoc(collection(db, COL.products), {
+        name,
+        price,
+        stock,
+        category,
+        createdAtMs: Date.now(),
+        createdAt: serverTimestamp()
+      });
+
+      await logAdminAudit("Cadastrou peptídeo", `Produto: ${name} | Preço: ${formatBRL(price)} | Estoque: ${stock} un.`);
+      e.target.reset();
+      alert(`Produto "${name}" cadastrado na ${BRAND_NAME} com ${stock} peça(s) em estoque!`);
+    };
+
+    window.editProductStock = async function (productId, prodName, currentStock) {
+      if (!verifyCurrentAdminPassword()) return;
+      const input = prompt(`Atualizar Estoque de "${prodName}"
+
+Estoque atual: ${currentStock} peça(s)
+Digite a nova quantidade total em estoque:`, String(currentStock));
+      if (input === null) return;
+      const newStock = parseInt(input.trim(), 10);
+      if (isNaN(newStock) || newStock < 0) {
+        alert("Quantidade inválida! Informe um número inteiro igual ou maior que 0.");
+        return;
+      }
+
+      await updateDoc(doc(db, COL.products, productId), { stock: newStock, updatedAtMs: Date.now() });
+      await logAdminAudit("Atualizou estoque", `Produto: ${prodName} | De ${currentStock} para ${newStock} un.`);
+      alert(`Estoque de "${prodName}" atualizado para ${newStock} peça(s)!`);
+    };
+
+    window.quickAddStock = async function (productId, prodName, currentStock, addQty) {
+      if (!verifyCurrentAdminPassword()) return;
+      const newStock = Number(currentStock || 0) + Number(addQty || 0);
+      await updateDoc(doc(db, COL.products, productId), { stock: newStock, updatedAtMs: Date.now() });
+      await logAdminAudit("Repôs estoque rápido", `Produto: ${prodName} | +${addQty} un. (Total: ${newStock} un.)`);
+      alert(`+${addQty} peça(s) adicionadas a "${prodName}". Estoque atual: ${newStock} un.`);
+    };
+
+    window.editProductPrice = async function (productId, prodName, currentPrice) {
+      if (!verifyCurrentAdminPassword()) return;
+      const input = prompt(`Editar Preço Unitário de "${prodName}"
+
+Digite o novo valor (use ponto para centavos, ex: 380.00):`, Number(currentPrice || 0).toFixed(2));
+      if (input === null) return;
+      const newPrice = Number(input.replace(",", ".").trim());
+      if (isNaN(newPrice) || newPrice <= 0) {
+        alert("Valor inválido! Digite um número maior que zero.");
+        return;
+      }
+
+      await updateDoc(doc(db, COL.products, productId), { price: newPrice, updatedAtMs: Date.now() });
+      await logAdminAudit("Alterou preço do produto", `Produto: ${prodName} | Novo valor: ${formatBRL(newPrice)}`);
+      alert(`Valor de "${prodName}" atualizado para ${formatBRL(newPrice)}!`);
+    };
+
+    window.deleteProduct = async function (productId, prodName) {
+      if (!verifyCurrentAdminPassword()) return;
+      await deleteDoc(doc(db, COL.products, productId));
+      await logAdminAudit("Excluiu produto do catálogo", `Produto: ${prodName}`);
+    };
+
+    window.importBulkProducts = async function () {
+      const raw = document.getElementById("bulkInput").value.trim();
+      if (!raw) return;
+      const lines = raw.split("
+").filter(l => l.trim());
+      let count = 0;
+
+      for (const line of lines) {
+        const parts = line.split(";").map(s => s.trim());
+        const name = parts[0];
+        const price = Number((parts[1] || "").replace(",", "."));
+        const stock = parseInt(parts[2], 10);
+        const category = parts[3] || "Peptídeos";
+
+        if (!name || isNaN(price) || price <= 0 || isNaN(stock) || stock < 0) continue;
+
+        await addDoc(collection(db, COL.products), {
+          name,
+          price,
+          stock,
+          category,
+          createdAtMs: Date.now(),
+          createdAt: serverTimestamp()
+        });
+        count++;
+      }
+
+      await logAdminAudit("Importação em lote de produtos", `${count} produtos importados`);
+      document.getElementById("bulkInput").value = "";
+      alert(`${count} produtos importados na ${BRAND_NAME} com sucesso!`);
+    };
+
+    window.renderAdminProducts = function () {
+      const tbody = document.getElementById("adminProductsTable");
+      if (!tbody) return;
+      const sortedList = sortProductsAlphabetically(products);
+
+      tbody.innerHTML = sortedList.map(p => {
+        const stock = Number(p.stock || 0);
+        const stockBadge = stock <= 0
+          ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-red-100 text-red-800 border border-red-300">0 un. (Esgotado)</span>`
+          : stock <= LOW_STOCK_THRESHOLD
+          ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300">⚠️ ${stock} un. (Alerta ≤ 5)</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">${stock} un.</span>`;
+
+        return `
+          <tr>
+            <td class="p-3 font-bold text-slate-900">${p.name}</td>
+            <td class="p-3 text-slate-500">${p.category || '-'}</td>
+            <td class="p-3 text-sky-900 font-bold">${formatBRL(p.price)}</td>
+            <td class="p-3">${stockBadge}</td>
+            <td class="p-3 text-right space-x-1.5 whitespace-nowrap">
+              <button type="button" onclick="editProductStock('${p.id}', '${p.name.replace(/'/g, "")}', ${stock})"
+                class="px-2.5 py-1 rounded bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 text-[11px] font-bold">
+                Alterar Estoque
+              </button>
+              <button type="button" onclick="editProductPrice('${p.id}', '${p.name.replace(/'/g, "")}', ${Number(p.price || 0)})"
+                class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px] font-medium">
+                Editar Valor
+              </button>
+              <button type="button" onclick="deleteProduct('${p.id}', '${p.name.replace(/'/g, "")}')"
+                class="px-2.5 py-1 rounded bg-red-500/15 hover:bg-red-500/25 text-red-500 border border-red-500/30 text-[11px] font-medium">
+                Excluir
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    };
+
+    // --- GESTÃO DE PEDIDOS (ADMIN) ---
+    window.setOrderStatus = async function (orderId, newStatus) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order) return;
+
+      if (newStatus === "CANCELLED" && order.status !== "CANCELLED") {
+        if (!verifyCurrentAdminPassword()) return;
+        // Devolve peças ao estoque automaticamente ao cancelar
+        for (const it of (order.items || [])) {
+          const prod = products.find(p => p.id === it.productId);
+          if (prod) {
+            await updateDoc(doc(db, COL.products, prod.id), {
+              stock: Number(prod.stock || 0) + Number(it.qty || 0),
+              updatedAtMs: Date.now()
+            });
+          }
+        }
+      }
+
+      await updateDoc(doc(db, COL.orders, orderId), {
+        status: newStatus,
+        updatedAtMs: Date.now()
+      });
+
+      await logAdminAudit(
+        `Alterou status do pedido #${order.orderCode}`,
+        `Cliente: ${order.clientName} | Novo status: ${newStatus}`
+      );
+    };
+
+    window.saveOrderTracking = async function (orderId) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order) return;
+      const input = document.getElementById(`order-trk-${orderId}`);
+      const trackingInfo = (input?.value || "").trim();
+      if (!trackingInfo) {
+        alert("Digite o código de rastreio ou informação de envio.");
+        return;
+      }
+
+      await updateDoc(doc(db, COL.orders, orderId), {
+        trackingInfo,
+        updatedAtMs: Date.now()
+      });
+
+      await logAdminAudit(`Atualizou rastreio do pedido #${order.orderCode}`, `Info: ${trackingInfo}`);
+      alert(`Rastreio salvo para o pedido #${order.orderCode}!`);
+    };
+
+    window.renderAdminOrders = function () {
+      const container = document.getElementById("adminOrdersList");
+      const summaryEl = document.getElementById("adminOrdersSummaryCards");
+      const badgeCount = document.getElementById("adminOrdersBadgeCount");
+      if (!container) return;
+
+      const activeOrders = orders.filter(o => o.status !== "CANCELLED");
+      const paidOrders = orders.filter(o => o.status === "PAID");
+      const pendingOrders = orders.filter(o => o.status === "PENDING");
+
+      const totalPaidRevenue = paidOrders.reduce((acc, o) => acc + Number(o.totalAmount || 0), 0);
+      const totalPendingRevenue = pendingOrders.reduce((acc, o) => acc + Number(o.totalAmount || 0), 0);
+
+      if (badgeCount) badgeCount.textContent = activeOrders.length;
+
+      if (summaryEl) {
+        summaryEl.innerHTML = `
+          <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4">
+            <p class="text-xs text-slate-500">Pedidos em Atendimento (WhatsApp)</p>
+            <p class="text-xl font-extrabold text-amber-600 mt-1">${pendingOrders.length} ped. (${formatBRL(totalPendingRevenue)})</p>
+          </div>
+          <div class="bg-white border border-emerald-300 shadow-sm rounded-xl p-4">
+            <p class="text-xs text-emerald-700 font-semibold">Vendas Pagas / Confirmadas</p>
+            <p class="text-xl font-extrabold text-emerald-700 mt-1">${paidOrders.length} ped. (${formatBRL(totalPaidRevenue)})</p>
+          </div>
+          <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4">
+            <p class="text-xs text-slate-500">Volume Geral Ativo</p>
+            <p class="text-xl font-extrabold text-sky-900 mt-1">${formatBRL(totalPaidRevenue + totalPendingRevenue)}</p>
+          </div>
+        `;
+      }
+
+      const statusFilter = document.getElementById("adminOrderStatusFilter")?.value || "ALL";
+      const q = (document.getElementById("adminOrderSearch")?.value || "").toLowerCase().trim();
+
+      const filtered = [...orders]
+        .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0))
+        .filter(o => {
+          if (statusFilter !== "ALL" && o.status !== statusFilter) return false;
+          const itemsStr = (o.items || []).map(i => i.productName).join(" ").toLowerCase();
+          if (q && !(o.orderCode || "").toLowerCase().includes(q) && !(o.clientName || "").toLowerCase().includes(q) && !(o.clientWhatsapp || "").includes(q) && !itemsStr.includes(q)) {
+            return false;
+          }
+          return true;
+        });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-white border border-sky-200 rounded-xl p-6 text-center text-xs text-slate-500">Nenhum pedido encontrado neste filtro.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(o => {
+        const cleanPhone = (o.clientWhatsapp || "").replace(/\D/g, "");
+        const waClient = cleanPhone ? (cleanPhone.startsWith("55") ? cleanPhone : `55${cleanPhone}`) : "";
+        const waReplyText = encodeURIComponent(`Olá ${o.clientName}! Recebemos seu pedido *#${o.orderCode}* na *${BRAND_NAME}* no valor de *${formatBRL(o.totalAmount)}*.`);
+
+        const statusBadge = o.status === "PAID"
+          ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-[11px]">✅ Pago</span>`
+          : o.status === "CANCELLED"
+          ? `<span class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 border border-red-200 font-bold text-[11px]">✕ Cancelado</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 font-bold text-[11px]">⏳ Aguardando Pagamento</span>`;
+
+        return `
+          <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-sky-200">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono font-extrabold text-xs px-2.5 py-0.5 rounded bg-sky-900 text-white">#${o.orderCode}</span>
+                ${statusBadge}
+                <strong class="text-sm text-slate-900">${o.clientName}</strong>
+                <span class="text-xs text-slate-500">• WhatsApp: ${o.clientWhatsapp || '-'} • ${formatDateTime(o.createdAtMs)}</span>
+              </div>
+              <div class="text-right">
+                <strong class="text-base font-extrabold text-emerald-700">${formatBRL(o.totalAmount)}</strong>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              ${(o.items || []).map(it => `
+                <span class="text-xs px-2.5 py-1 rounded-lg bg-sky-50 border border-sky-200 text-slate-800">
+                  <strong>${it.qty}x</strong> ${it.productName} (${formatBRL(it.subtotal)})
+                </span>
+              `).join("")}
+            </div>
+
+            ${o.note ? `<p class="text-xs text-slate-600 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200"><strong>Obs/CEP:</strong> ${o.note}</p>` : ''}
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pt-1">
+              <div class="flex flex-1 gap-2">
+                <input id="order-trk-${o.id}" type="text" value="${o.trackingInfo || ''}" placeholder="Código de rastreio ou status de envio..."
+                  class="flex-1 bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-1.5 text-xs outline-none" />
+                <button type="button" onclick="saveOrderTracking('${o.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-semibold text-xs shrink-0">
+                  Salvar Rastreio
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${waClient ? `
+                  <a href="https://wa.me/${waClient}?text=${waReplyText}" target="_blank"
+                    class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs">
+                    WhatsApp Cliente
+                  </a>
+                ` : ''}
+                ${o.status !== "PAID" && o.status !== "CANCELLED" ? `
+                  <button type="button" onclick="setOrderStatus('${o.id}', 'PAID')"
+                    class="px-3 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-300 font-bold text-xs">
+                    Marcar Pago ✓
+                  </button>
+                ` : ''}
+                ${o.status !== "CANCELLED" ? `
+                  <button type="button" onclick="setOrderStatus('${o.id}', 'CANCELLED')"
+                    class="px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-600 border border-red-300 font-semibold text-xs">
+                    Cancelar (Devolver Estoque)
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    };
+
+    // --- CLIENTES (ADMIN) ---
+    window.renderAdminClients = function () {
+      const container = document.getElementById("adminClientsList");
+      const badge = document.getElementById("adminClientsBadgeCount");
+      if (badge) badge.textContent = users.length;
+      if (!container) return;
+
+      const q = (document.getElementById("adminClientSearch")?.value || "").toLowerCase().trim();
+      const filtered = users.filter(u =>
+        !q || (u.name || "").toLowerCase().includes(q) || (u.email || "").toLowerCase().includes(q) || (u.phone || "").includes(q)
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500">Nenhum cliente cadastrado encontrado.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(u => {
+        const clientOrders = orders.filter(o => o.userId === u.id || (o.clientEmail && o.clientEmail === u.email));
+        const totalSpent = clientOrders.filter(o => o.status !== "CANCELLED").reduce((acc, o) => acc + Number(o.totalAmount || 0), 0);
+        const cleanPhone = (u.phone || "").replace(/\D/g, "");
+        const waPhone = cleanPhone ? (cleanPhone.startsWith("55") ? cleanPhone : `55${cleanPhone}`) : "";
+
+        return `
+          <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h4 class="font-bold text-slate-900 text-sm">${u.name}</h4>
+              <p class="text-xs text-slate-500">E-mail: ${u.email} • WhatsApp: <strong>${u.phone}</strong> • Cadastro: ${formatDateTime(u.createdAtMs)}</p>
+            </div>
+            <div class="flex items-center gap-3 text-xs">
+              <div class="text-right">
+                <p class="text-slate-500">Pedidos: <strong class="text-slate-900">${clientOrders.length}</strong></p>
+                <p class="text-emerald-700 font-bold">Total: ${formatBRL(totalSpent)}</p>
+              </div>
+              ${waPhone ? `
+                <a href="https://wa.me/${waPhone}" target="_blank" class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">
+                  Chamar WPP
+                </a>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join("");
+    };
+
+    // --- ADMINS & AUDITORIA ---
+    window.addNewAdmin = async function (e) {
+      e.preventDefault();
+      if (!verifyCurrentAdminPassword()) return;
+
+      const name = document.getElementById("newAdminName").value.trim();
+      const email = document.getElementById("newAdminEmail").value.trim().toLowerCase();
+      const password = document.getElementById("newAdminPass").value;
+
+      if (admins.some(a => (a.email || "").toLowerCase() === email)) {
+        alert("Já existe um administrador cadastrado com este e-mail.");
+        return;
+      }
+
+      await addDoc(collection(db, COL.admins), { name, email, password, isMaster: false, createdAtMs: Date.now() });
+      await logAdminAudit("Cadastrou novo administrador", `Novo Admin: ${name} (${email})`);
+      e.target.reset();
+      alert(`Administrador ${name} cadastrado com sucesso!`);
+    };
+
+    window.deleteAdminAccount = async function (adminId, adminName) {
+      if (admins.length <= 1) { alert("Não é possível excluir o único administrador do sistema."); return; }
+      if (!verifyCurrentAdminPassword()) return;
+      await deleteDoc(doc(db, COL.admins, adminId));
+      await logAdminAudit("Removeu administrador", `Admin removido: ${adminName}`);
+    };
+
+    function renderAdminsAndAudit() {
+      const adminsTbody = document.getElementById("adminsTableBody");
+      const logsTbody = document.getElementById("auditLogsTableBody");
+
+      if (adminsTbody) {
+        adminsTbody.innerHTML = admins.map(a => `
+          <tr>
+            <td class="p-3 font-semibold text-slate-900">
+              ${a.name}
+              ${currentAdmin && currentAdmin.id === a.id ? '<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-emerald-600 text-white">Você</span>' : ''}
+            </td>
+            <td class="p-3 text-slate-500">${a.email}</td>
+            <td class="p-3 text-slate-500">${formatDateTime(a.createdAtMs)}</td>
+            <td class="p-3 text-right">
+              <button type="button" onclick="deleteAdminAccount('${a.id}', '${a.name.replace(/'/g, "")}')" class="px-2.5 py-1 rounded bg-red-500/15 text-red-500 text-[11px]">
+                Remover
+              </button>
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      if (logsTbody) {
+        logsTbody.innerHTML = auditLogs.length === 0
+          ? `<tr><td colspan="4" class="p-4 text-center text-slate-500">Nenhuma alteração registrada ainda.</td></tr>`
+          : auditLogs.map(log => `
+            <tr>
+              <td class="p-3 text-slate-500 whitespace-nowrap">${formatDateTime(log.createdAtMs)}</td>
+              <td class="p-3 font-semibold text-sky-800">${log.adminName} <span class="opacity-70 font-normal">(${log.adminEmail})</span></td>
+              <td class="p-3 font-medium text-slate-900">${log.action}</td>
+              <td class="p-3 text-slate-500">${log.details}</td>
+            </tr>
+          `).join("");
+      }
+    }
+
+    // --- CONFIGURAÇÕES DA LOJA ---
+    window.saveSettings = async function () {
+      if (!verifyCurrentAdminPassword()) return;
+      const storeWhatsapp = document.getElementById("settingStoreWhatsapp").value.trim();
+      const storeStatus = document.getElementById("settingStoreOpen").value;
+
+      if (!storeWhatsapp) {
+        alert("Informe o WhatsApp oficial da LabPeps que receberá os pedidos.");
+        return;
+      }
+
+      await setDoc(doc(db, COL.config, "store"), { storeWhatsapp, storeStatus }, { merge: true });
+      await logAdminAudit("Atualizou WhatsApp/Status da loja", `WhatsApp: ${storeWhatsapp} | Status: ${storeStatus}`);
+      alert(`Configurações da ${BRAND_NAME} salvas com sucesso!`);
+    };
+
+    // --- LISTENERS TEMPO REAL (FIRESTORE) ---
+    onSnapshot(doc(db, COL.config, "store"), (snap) => {
+      if (snap.exists()) {
+        storeConfig = { ...storeConfig, ...snap.data() };
+      }
+      const wppInput = document.getElementById("settingStoreWhatsapp");
+      const statusSel = document.getElementById("settingStoreOpen");
+      const wppBadge = document.getElementById("wppStatusBadge");
+
+      if (wppInput) wppInput.value = storeConfig.storeWhatsapp || "";
+      if (statusSel) statusSel.value = storeConfig.storeStatus || "OPEN";
+      if (wppBadge) {
+        if (storeConfig.storeWhatsapp) {
+          wppBadge.className = "text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200";
+          wppBadge.textContent = "WhatsApp Ativo ✓";
+        } else {
+          wppBadge.className = "text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300";
+          wppBadge.textContent = "Não configurado";
+        }
+      }
+
+      updateStoreStatusUI();
+      renderCatalog();
+      renderCartModal();
+      updateCartUI();
+    });
+
+    onSnapshot(collection(db, COL.admins), async (snapshot) => {
+      if (snapshot.empty) {
+        try {
+          await addDoc(collection(db, COL.admins), {
+            name: "Admin Principal",
+            email: "admin@labpeps.com",
+            password: "admin123",
+            isMaster: true,
+            createdAtMs: Date.now()
+          });
+        } catch (e) { console.error("Erro ao criar admin inicial:", e); }
+        return;
+      }
+      admins = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      const savedAdminId = localStorage.getItem(STORAGE_PREFIX + "_admin_id");
+      if (savedAdminId) {
+        currentAdmin = admins.find(a => a.id === savedAdminId) || null;
+        updateAdminHeaderState();
+        updateLowStockAlertsUI();
+        updateWelcomeGateVisibility();
+      }
+      renderAdminsAndAudit();
+    });
+
+    onSnapshot(query(collection(db, COL.auditLogs), orderBy("createdAtMs", "desc")), (snapshot) => {
+      auditLogs = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderAdminsAndAudit();
+    });
+
+    onSnapshot(collection(db, COL.users), (snapshot) => {
+      users = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      const savedUserId = localStorage.getItem(STORAGE_PREFIX + "_user_id");
+      if (savedUserId) {
+        currentUser = users.find(u => u.id === savedUserId) || null;
+      }
+      updateClientHeaderUI();
+      updateWelcomeGateVisibility();
+      renderAdminClients();
+    });
+
+    onSnapshot(collection(db, COL.products), (snapshot) => {
+      const rawProducts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      products = sortProductsAlphabetically(rawProducts);
+      document.getElementById("loadingState").classList.add("hidden");
+      updateCategoryDropdown();
+      updateCartUI();
+      updateLowStockAlertsUI();
+      renderCatalog();
+      renderAdminProducts();
+      renderCartModal();
+    }, (err) => {
+      console.error("Erro Firestore:", err);
+      document.getElementById("loadingState").innerHTML = `<p class="text-red-500 text-sm">Erro ao conectar ao banco de dados. Verifique as Regras do Firestore.</p>`;
+    });
+
+    onSnapshot(query(collection(db, COL.orders), orderBy("createdAtMs", "desc")), (snapshot) => {
+      orders = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      updateClientHeaderUI();
+      renderMyOrders();
+      renderAdminOrders();
+      renderAdminClients();
+    });
+  </script>
+</body>
+</html>
