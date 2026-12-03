@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LabPeps - Correcao em carregamento</title>
+</head>
+<body>
+  <div id="labpeps-loading" style="font-family:Arial,sans-serif;padding:24px">Carregando LabPeps corrigido...</div>
+  <script>
+    (async () => {
+      try {
+        const sourceUrl = "https://raw.githubusercontent.com/toneladatecnologia2/Labpeps/577273963287ce24c27b5abd3d843b86033050c2/index.html";
+        const response = await fetch(sourceUrl);
+        if (!response.ok) throw new Error("Não foi possível baixar o arquivo original: HTTP " + response.status);
+
+        let html = await response.text();
+
+        // Corrige quebra de linha inválida dentro das strings do código JavaScript original.
+        html = html.replace(/\.join\("\n"\)/g, '.join("\\n")');
+        html = html.replace(/\.split\("\n"\)/g, '.split("\\n")');
+
+        // Casos de normalização em que a quebra real ficou dentro de aspas.
+        html = html.replace(/\.join\("\r?\n"\)/g, '.join("\\n")');
+        html = html.replace(/\.split\("\r?\n"\)/g, '.split("\\n")');
+
+        document.open();
+        document.write(html);
+        document.close();
+      } catch (error) {
+        document.getElementById("labpeps-loading").innerHTML =
+          '<p style="color:#b91c1c;font-weight:bold">Erro ao carregar a página corrigida.</p>' +
+          '<pre>' + String(error.message).replace(/[<>]/g, '') + '</pre>';
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>
