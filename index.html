@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LABPEPS — Importados & Pronta Entrega</title>
-  <link rel="icon" type="image/jpeg" href="logo-LabPeps.jpg" />
+  <link rel="icon" type="image/jpeg" href="logo-Betao-Imports.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -24,7 +24,7 @@
         <div class="space-y-4">
           <div class="flex items-center gap-3">
             <div class="w-16 h-16 rounded-full bg-white/15 border-2 border-white shadow-lg flex items-center justify-center font-extrabold text-xl tracking-tight shrink-0 overflow-hidden">
-              <img src="logo-LabPeps.jpg" alt="LABPEPS" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
+              <img src="logo-Betao-Imports.jpg" alt="LABPEPS" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
               <span style="display:none;" class="w-full h-full items-center justify-center text-white font-black text-lg">LP</span>
             </div>
             <div>
@@ -135,7 +135,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-3">
         <div class="flex items-center gap-2.5 sm:gap-3">
           <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-sky-900 to-emerald-600 border-2 border-emerald-500 shadow-md shrink-0 flex items-center justify-center overflow-hidden">
-            <img src="logo-LabPeps.jpg" alt="LABPEPS" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
+            <img src="logo-Betao-Imports.jpg" alt="LABPEPS" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
             <span style="display:none;" class="w-full h-full items-center justify-center text-white font-extrabold text-sm">LP</span>
           </div>
           <div>
@@ -430,7 +430,7 @@
         <p class="text-sm text-slate-500 text-center">Entre com seu E-mail e Senha individual de Administrador.</p>
         <div>
           <label class="block text-xs text-slate-700 mb-1">E-mail do Administrador</label>
-          <input id="adminEmailInput" type="email" value="admin@labpeps.com" placeholder="admin@labpeps.com"
+          <input id="adminEmailInput" type="email" value="admin@betaoimports.com" placeholder="admin@betaoimports.com"
             class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-4 py-2.5 text-sm outline-none" />
         </div>
         <div>
@@ -460,6 +460,9 @@
           </button>
           <button type="button" onclick="switchAdminTab('clients')" id="tab-clients" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 bg-white text-slate-600 hover:bg-emerald-50 transition">
             Clientes Cadastrados (<span id="adminClientsBadgeCount">0</span>)
+          </button>
+          <button type="button" onclick="switchAdminTab('institutional')" id="tab-institutional" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 bg-white text-slate-600 hover:bg-emerald-50 transition">
+            🏛️ Institucional & COA
           </button>
           <button type="button" onclick="switchAdminTab('settings')" id="tab-settings" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 bg-white text-slate-600 hover:bg-emerald-50 transition">
             📲 WhatsApp & Config Loja
@@ -624,6 +627,41 @@
                 class="bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3.5 py-2 text-xs w-full sm:w-72 outline-none" />
             </div>
             <div id="adminClientsList" class="space-y-3"></div>
+          </div>
+
+          <!-- ABA INSTITUCIONAL LABPEPS & DOCUMENTOS COA -->
+          <div id="view-institutional" class="hidden max-w-3xl space-y-6">
+            <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-5 space-y-3">
+              <div>
+                <h3 class="font-bold text-sm text-slate-900">🏛️ Espaço Institucional Editável — Apresentação LABPEPS</h3>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  Edite diretamente o texto de apresentação institucional exibido na página da LABPEPS.
+                </p>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Texto de Apresentação Institucional da LABPEPS</label>
+                <textarea id="adminInstitutionalTextarea" rows="5" placeholder="Digite a apresentação institucional da LABPEPS..."
+                  class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl p-3 text-xs leading-relaxed outline-none"></textarea>
+              </div>
+              <div class="flex flex-wrap items-center justify-end gap-2">
+                <button type="button" onclick="saveInstitutionalFromAdmin()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm">
+                  💾 Salvar Apresentação Institucional (Exige Senha Admin)
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-bold text-sm text-slate-900">📄 Gerenciar Certificados de Análise (COA)</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">Adicione ou remova documentos COA vinculados a lotes ou produtos.</p>
+                </div>
+                <button type="button" onclick="addCoaDocument()" class="px-3.5 py-2 rounded-lg bg-sky-900 hover:bg-sky-800 text-white font-bold text-xs">
+                  + Adicionar Documento COA
+                </button>
+              </div>
+              <div id="adminCoaManagerList" class="space-y-2 text-xs"></div>
+            </div>
           </div>
 
           <!-- ABA CONFIGURAÇÕES WHATSAPP & LOJA -->
@@ -1663,16 +1701,16 @@ Aguardo as instruções para combinar o envio e o pagamento!`;
 
       let found = admins.find(a => (a.email || "").toLowerCase() === email && a.password === pass);
 
-      if (!found && admins.length === 0 && email === "admin@labpeps.com" && pass === "admin123") {
+      if (!found && admins.length === 0 && email === "admin@betaoimports.com" && pass === "admin123") {
         try {
           const docRef = await addDoc(collection(db, COL.admins), {
             name: "Admin Principal",
-            email: "admin@labpeps.com",
+            email: "admin@betaoimports.com",
             password: "admin123",
             isMaster: true,
             createdAtMs: Date.now()
           });
-          found = { id: docRef.id, name: "Admin Principal", email: "admin@labpeps.com", password: "admin123" };
+          found = { id: docRef.id, name: "Admin Principal", email: "admin@betaoimports.com", password: "admin123" };
         } catch (err) {
           alert("Erro de permissão no Firestore! Verifique as Regras do Firebase.");
           return;
@@ -1739,7 +1777,7 @@ Aguardo as instruções para combinar o envio e o pagamento!`;
         activeTabEl.className = "admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-emerald-600 bg-emerald-600 text-white transition";
       }
 
-      ["stock_alerts", "orders", "products", "bulk", "clients", "settings", "admins"].forEach(v => {
+      ["stock_alerts", "orders", "products", "bulk", "clients", "institutional", "settings", "admins"].forEach(v => {
         document.getElementById(`view-${v}`).classList.toggle("hidden", v !== tab);
       });
 
@@ -1747,6 +1785,7 @@ Aguardo as instruções para combinar o envio e o pagamento!`;
       if (tab === "orders") renderAdminOrders();
       if (tab === "products") renderAdminProducts();
       if (tab === "clients") renderAdminClients();
+      if (tab === "institutional") renderAdminInstitutionalTab();
       if (tab === "admins") renderAdminsAndAudit();
     };
 
@@ -2398,6 +2437,47 @@ Digite o novo valor (use ponto para centavos, ex: 380.00):`, Number(currentPrice
       await logAdminAudit("Atualizou discriminação do produto", `Produto: ${prodName}`);
     };
 
+    window.renderAdminInstitutionalTab = function () {
+      const ta = document.getElementById("adminInstitutionalTextarea");
+      if (ta) {
+        ta.value = storeConfig.labpepsInstitutional ||
+          "A LABPEPS atua com rigor técnico, rastreabilidade e compromisso com a qualidade, reunindo padrões de controle analítico e transparência em cada lote disponibilizado.";
+      }
+
+      const listEl = document.getElementById("adminCoaManagerList");
+      const docs = Array.isArray(storeConfig.coaDocuments) ? storeConfig.coaDocuments : [];
+      if (listEl) {
+        if (docs.length === 0) {
+          listEl.innerHTML = `<p class="text-slate-500">Nenhum documento COA cadastrado até o momento.</p>`;
+        } else {
+          listEl.innerHTML = docs.map((d, idx) => `
+            <div class="bg-sky-50/60 border border-sky-200 rounded-lg p-3 flex items-center justify-between gap-2">
+              <div>
+                <strong class="text-slate-900">${d.title}</strong>
+                <span class="text-slate-500 ml-2">• Lote: ${d.lot || "Geral"}</span>
+              </div>
+              <button type="button" onclick="removeCoaDocument(${idx})" class="px-2.5 py-1 rounded bg-red-50 text-red-600 border border-red-200 font-semibold text-[11px]">
+                Excluir
+              </button>
+            </div>
+          `).join("");
+        }
+      }
+    };
+
+    window.saveInstitutionalFromAdmin = async function () {
+      if (!verifyCurrentAdminPassword()) return;
+      const ta = document.getElementById("adminInstitutionalTextarea");
+      const nextText = (ta?.value || "").trim();
+      if (!nextText) {
+        alert("Digite o texto institucional antes de salvar.");
+        return;
+      }
+      await setDoc(doc(db, COL.config, "store"), { labpepsInstitutional: nextText }, { merge: true });
+      await logAdminAudit("Atualizou apresentação institucional LABPEPS", "Texto institucional salvo pelo menu Admin");
+      alert("Apresentação institucional da LABPEPS atualizada com sucesso!");
+    };
+
     function renderInstitutionalAndCoaUI() {
       const instEl = document.getElementById("institutionalLabpepsContent");
       if (instEl) {
@@ -2405,6 +2485,9 @@ Digite o novo valor (use ponto para centavos, ex: 380.00):`, Number(currentPrice
           "A LABPEPS atua com rigor técnico, rastreabilidade e compromisso com a qualidade, reunindo padrões de controle analítico e transparência em cada lote disponibilizado.";
       }
 
+      if (typeof window.renderAdminInstitutionalTab === "function" && currentAdmin) {
+        window.renderAdminInstitutionalTab();
+      }
       const btnInst = document.getElementById("btnEditInstitutional");
       const btnCoa = document.getElementById("btnAddCoaDoc");
       if (btnInst) btnInst.classList.toggle("hidden", !currentAdmin);
@@ -2500,7 +2583,7 @@ Digite o novo valor (use ponto para centavos, ex: 380.00):`, Number(currentPrice
         try {
           await addDoc(collection(db, COL.admins), {
             name: "Admin Principal",
-            email: "admin@labpeps.com",
+            email: "admin@betaoimports.com",
             password: "admin123",
             isMaster: true,
             createdAtMs: Date.now()
