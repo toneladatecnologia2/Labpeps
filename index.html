@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LabPeps — Peptídeos & Pronta Entrega</title>
-  <link rel="icon" type="image/jpeg" href="logo-LabPeps.jpg" />
+  <title>LABPEPS — Importados & Pronta Entrega</title>
+  <link rel="icon" type="image/jpeg" href="logo-Betao-Imports.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -14,31 +14,31 @@
     .custom-scrollbar::-webkit-scrollbar-thumb { background: #6ee7b7; border-radius: 3px; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col">
 
   <!-- TELA / BANNER INICIAL DE BOAS-VINDAS E CADASTRO -->
-  <section id="welcomeGateScreen" class="flex-1 flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-sky-100 via-white to-emerald-50">
-    <div class="max-w-4xl w-full bg-white border border-sky-200 shadow-sky-950/15 rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+  <section id="welcomeGateScreen" class="flex-1 flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-zinc-950 via-neutral-900 to-zinc-950">
+    <div class="max-w-4xl w-full bg-zinc-900 border border-amber-500/40 shadow-black/60 rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
       <!-- Banner Esquerdo -->
-      <div class="lg:col-span-6 bg-gradient-to-br from-sky-900 via-sky-700 to-emerald-600 text-white p-8 sm:p-10 flex flex-col justify-between space-y-6">
+      <div class="lg:col-span-6 bg-gradient-to-br from-black via-zinc-900 to-amber-950/70 border-b lg:border-b-0 lg:border-r border-amber-500/30 text-white p-8 sm:p-10 flex flex-col justify-between space-y-6">
         <div class="space-y-4">
           <div class="flex items-center gap-3">
             <div class="w-16 h-16 rounded-full bg-white/15 border-2 border-white shadow-lg flex items-center justify-center font-extrabold text-xl tracking-tight shrink-0 overflow-hidden">
-              <img src="logo-LabPeps.jpg" alt="LabPeps" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
+              <img src="logo-Betao-Imports.jpg" alt="LABPEPS" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
               <span style="display:none;" class="w-full h-full items-center justify-center text-white font-black text-lg">LP</span>
             </div>
             <div>
               <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-white/20 text-white">
-                Venda Direta • Acesso Exclusivo
+                CIÊNCIA • PUREZA • RESULTADOS
               </span>
-              <h1 class="text-xl font-extrabold tracking-tight mt-1">LabPeps</h1>
+              <h1 class="text-xl font-extrabold tracking-tight mt-1 text-amber-400">LABPEPS</h1>
             </div>
           </div>
 
           <div class="pt-2">
             <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">Sejam bem-vindos!</h2>
             <p class="text-sm text-sky-50 mt-3 leading-relaxed">
-              Bem-vindos ao portal oficial de venda direta de peptídeos da <strong>LabPeps</strong>. Para consultar nosso catálogo atualizado com estoque em tempo real, montar seu carrinho e finalizar seu pedido direto pelo WhatsApp, crie seu cadastro gratuito ou entre com sua conta.
+              Bem-vindos ao portal oficial de venda direta de importados da <strong>LABPEPS</strong>. Para consultar nosso catálogo atualizado com estoque em tempo real, montar seu carrinho e finalizar seu pedido direto pelo WhatsApp, crie seu cadastro gratuito ou entre com sua conta.
             </p>
           </div>
 
@@ -59,7 +59,7 @@
         </div>
 
         <div class="pt-4 border-t border-white/20 flex items-center justify-between text-[11px] text-sky-50">
-          <span>LabPeps • Peptídeos de Alta Pureza</span>
+          <span>LABPEPS • Importados Selecionados</span>
           <button type="button" onclick="openAdminModal()" class="underline hover:text-white font-semibold">
             Área Admin
           </button>
@@ -67,54 +67,54 @@
       </div>
 
       <!-- Formulário Direito -->
-      <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-center bg-white">
-        <div class="flex gap-4 border-b border-sky-200 pb-3">
-          <button type="button" id="gateTabRegister" onclick="switchGateAuthMode('register')" class="text-sm font-bold text-sky-800 border-b-2 border-emerald-600 pb-1">
+      <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-center bg-zinc-950 text-zinc-100">
+        <div class="flex gap-4 border-b border-zinc-800 pb-3">
+          <button type="button" id="gateTabRegister" onclick="switchGateAuthMode('register')" class="text-sm font-bold text-amber-400 border-b-2 border-amber-400 pb-1">
             Criar Cadastro
           </button>
-          <button type="button" id="gateTabLogin" onclick="switchGateAuthMode('login')" class="text-sm font-bold text-slate-400 hover:text-slate-700 pb-1">
+          <button type="button" id="gateTabLogin" onclick="switchGateAuthMode('login')" class="text-sm font-bold text-zinc-400 hover:text-zinc-200 pb-1">
             Já tenho conta
           </button>
         </div>
 
         <form id="gateRegisterForm" onsubmit="handleGateRegister(event)" class="mt-5 space-y-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Nome Completo *</label>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Nome Completo *</label>
             <input id="gateRegName" type="text" required placeholder="Digite seu nome completo"
-              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-400 text-white placeholder-zinc-500 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail *</label>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">E-mail *</label>
             <input id="gateRegEmail" type="email" required placeholder="seuemail@exemplo.com"
-              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-400 text-white placeholder-zinc-500 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Telefone / WhatsApp (com DDD) *</label>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Telefone / WhatsApp (com DDD) *</label>
             <input id="gateRegPhone" type="tel" required placeholder="Ex: 11999998888"
-              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-400 text-white placeholder-zinc-500 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Crie uma Senha *</label>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Crie uma Senha *</label>
             <input id="gateRegPassword" type="password" required minlength="4" placeholder="Mínimo 4 caracteres"
-              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-400 text-white placeholder-zinc-500 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
-          <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-md">
+          <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold text-sm transition shadow-md">
             Cadastrar e Acessar Catálogo &rarr;
           </button>
         </form>
 
         <form id="gateLoginForm" onsubmit="handleGateLogin(event)" class="hidden mt-5 space-y-3.5">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail cadastrado *</label>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">E-mail cadastrado *</label>
             <input id="gateLoginEmail" type="email" required placeholder="seuemail@exemplo.com"
-              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-400 text-white placeholder-zinc-500 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Senha *</label>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Senha *</label>
             <input id="gateLoginPassword" type="password" required placeholder="Sua senha"
-              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-400 text-white placeholder-zinc-500 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
-          <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-md">
+          <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold text-sm transition shadow-md">
             Entrar e Acessar Catálogo &rarr;
           </button>
           <p class="text-center text-xs text-slate-500 pt-1">
@@ -124,8 +124,8 @@
       </div>
     </div>
 
-    <footer class="mt-6 text-center text-xs text-slate-500">
-      Desenvolvido pela <strong class="text-emerald-700 font-bold">Tonelada Tecnologia</strong> — <span class="italic">uma tecnologia de peso</span>.
+    <footer class="mt-6 text-center text-xs text-zinc-400">
+      Desenvolvido pela <strong class="text-amber-400 font-bold">Tonelada Tecnologia</strong> — <span class="italic">uma tecnologia de peso</span>.
     </footer>
   </section>
 
@@ -135,12 +135,12 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-3">
         <div class="flex items-center gap-2.5 sm:gap-3">
           <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-sky-900 to-emerald-600 border-2 border-emerald-500 shadow-md shrink-0 flex items-center justify-center overflow-hidden">
-            <img src="logo-LabPeps.jpg" alt="LabPeps" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
+            <img src="logo-Betao-Imports.jpg" alt="LABPEPS" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
             <span style="display:none;" class="w-full h-full items-center justify-center text-white font-extrabold text-sm">LP</span>
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h1 class="font-bold text-sm sm:text-lg leading-tight text-slate-900">LabPeps</h1>
+              <h1 class="font-bold text-sm sm:text-lg leading-tight text-slate-900">LABPEPS</h1>
               <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-gradient-to-r from-sky-900 to-emerald-600 text-white shadow-sm">
                 Venda Direta
               </span>
@@ -148,7 +148,7 @@
                 ⏸ Loja pausada temporariamente
               </span>
             </div>
-            <p class="text-[10px] sm:text-xs text-slate-500">Peptídeos Pronta Entrega • Finalização Direta pelo WhatsApp</p>
+            <p class="text-[10px] sm:text-xs text-slate-500">Importados Pronta Entrega • Finalização Direta pelo WhatsApp</p>
           </div>
         </div>
 
@@ -223,28 +223,28 @@
     </div>
 
     <!-- Hero / Como Funciona -->
-    <section class="bg-gradient-to-b from-sky-100/70 via-sky-50/40 to-white border-b border-sky-200/70 py-6">
+    <section class="bg-gradient-to-b from-zinc-900 via-zinc-950 to-zinc-950 border-b border-amber-500/25 py-6">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4 flex items-start gap-3">
-            <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-900 font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
+          <div class="bg-zinc-950 text-white border border-amber-500/35 shadow-sm rounded-xl p-4 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-400/40 font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
             <div>
-              <h3 class="font-semibold text-sm text-slate-900">Escolha seus Peptídeos</h3>
-              <p class="text-xs text-slate-500 mt-0.5">Navegue pelo catálogo em ordem alfabética (A–Z), confira a disponibilidade em estoque e adicione ao carrinho.</p>
+              <h3 class="font-semibold text-sm text-amber-400">Escolha seus Produtos</h3>
+              <p class="text-xs text-zinc-300 mt-0.5">Navegue pelo catálogo em ordem alfabética (A–Z), veja as fotos, confira o estoque e adicione ao carrinho.</p>
             </div>
           </div>
-          <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4 flex items-start gap-3">
-            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
+          <div class="bg-zinc-950 text-white border border-amber-500/35 shadow-sm rounded-xl p-4 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-400/40 font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
             <div>
-              <h3 class="font-semibold text-sm text-slate-900">Finalize no WhatsApp</h3>
-              <p class="text-xs text-slate-500 mt-0.5">Ao finalizar o carrinho, seu pedido é registrado, o estoque é reservado e a lista completa vai direto para o WhatsApp da <strong>LabPeps</strong>.</p>
+              <h3 class="font-semibold text-sm text-amber-400">Cartão (Custo da Operadora)</h3>
+              <p class="text-xs text-zinc-300 mt-0.5">Aceitamos <strong class="text-white">cartão com repasse do custo da operadora</strong> (ou demais formas combinadas no fechamento).</p>
             </div>
           </div>
-          <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4 flex items-start gap-3">
-            <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-800 font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
+          <div class="bg-zinc-950 text-white border border-amber-500/35 shadow-sm rounded-xl p-4 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-400/40 font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
             <div>
-              <h3 class="font-semibold text-sm text-slate-900">Pagamento e Envio Ágil</h3>
-              <p class="text-xs text-slate-500 mt-0.5">Combine o frete e a forma de pagamento diretamente no atendimento via WhatsApp e acompanhe seu código de rastreio aqui no portal.</p>
+              <h3 class="font-semibold text-sm text-amber-400">Envio a Combinar no Fechamento</h3>
+              <p class="text-xs text-zinc-300 mt-0.5">O <strong class="text-white">envio é a combinar</strong> ao fechar a compra no WhatsApp com a <strong>LABPEPS</strong>.</p>
             </div>
           </div>
         </div>
@@ -252,7 +252,7 @@
         <!-- Filtros e Busca -->
         <div class="mt-6 flex flex-col sm:flex-row gap-3">
           <div class="relative flex-1">
-            <input id="searchInput" type="text" placeholder="Buscar peptídeo por nome ou categoria (ordem alfabética A-Z)..." oninput="renderCatalog()"
+            <input id="searchInput" type="text" placeholder="Buscar produto por nome ou categoria (ordem alfabética A-Z)..." oninput="renderCatalog()"
               class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-4 py-2.5 text-sm outline-none" />
           </div>
           <select id="categoryFilter" onchange="renderCatalog()"
@@ -269,8 +269,26 @@
       </div>
     </section>
 
+    <!-- Aviso para Administradores a cada nova compra -->
+    <div id="adminNewPurchaseAlert" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+      <div class="bg-amber-500 text-zinc-950 border border-amber-300 rounded-2xl p-4 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm">
+          <strong class="font-extrabold">🔔 NOVA COMPRA REGISTRADA!</strong>
+          <span id="adminNewPurchaseText" class="ml-1 font-semibold"></span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="openAdminModal(); switchAdminTab('orders');" class="px-3.5 py-1.5 rounded-lg bg-zinc-950 text-amber-400 font-bold text-xs">
+            Ver Pedido no Admin &rarr;
+          </button>
+          <button type="button" onclick="dismissNewPurchaseAlert()" class="px-2.5 py-1.5 rounded-lg bg-black/15 text-zinc-950 font-bold text-xs">
+            Fechar
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- Catálogo -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-20">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-12">
       <div id="loadingState" class="text-center py-16">
         <div class="inline-block w-8 h-8 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin"></div>
         <p class="text-slate-500 text-sm mt-3">Sincronizando catálogo e estoque em tempo real...</p>
@@ -284,12 +302,55 @@
       <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
     </main>
 
+    <!-- Espaço Institucional LABPEPS -->
+    <section id="institutionalLabpepsSection" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+      <div class="bg-zinc-900 border border-amber-500/35 rounded-2xl p-5 sm:p-6 text-zinc-100 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-800">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-400/40">
+              INSTITUCIONAL • APRESENTAÇÃO LABPEPS
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-white mt-1.5">Apresentação Institucional — LABPEPS</h2>
+          </div>
+          <button type="button" id="btnEditInstitutional" onclick="editInstitutionalLabpeps()" class="hidden px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs">
+            ✏️ Editar Apresentação LABPEPS
+          </button>
+        </div>
+        <div id="institutionalLabpepsContent" class="mt-3 text-xs sm:text-sm text-zinc-300 leading-relaxed whitespace-pre-line">
+          A LABPEPS atua com rigor técnico, rastreabilidade e compromisso com a qualidade, reunindo padrões de controle analítico e transparência em cada lote disponibilizado.
+        </div>
+      </div>
+    </section>
+
+    <!-- Espaço à Parte para Documentos (COA) -->
+    <section id="coaDocumentsSection" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+      <div class="bg-zinc-900 border border-amber-500/35 rounded-2xl p-5 sm:p-6 text-zinc-100 shadow-lg space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-zinc-800">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-400/40">
+              DOCUMENTAÇÃO TÉCNICA • COA
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-white mt-1.5">Certificados de Análise (COA) & Documentos</h2>
+            <p class="text-xs text-zinc-400 mt-0.5">Área dedicada à consulta e anexação de documentos COA por produto ou lote.</p>
+          </div>
+          <button type="button" id="btnAddCoaDoc" onclick="addCoaDocument()" class="hidden px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold text-xs">
+            + Adicionar Documento COA
+          </button>
+        </div>
+        <div id="coaDocumentsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-zinc-400">
+            Nenhum documento COA anexado até o momento. Administradores podem adicionar COAs aqui.
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Rodapé Oficial Tonelada Tecnologia -->
-    <footer class="bg-white border-t border-sky-200/80 text-slate-500 py-5 px-4 text-center text-xs mt-auto">
+    <footer class="bg-zinc-950 border-t border-amber-500/25 text-zinc-400 py-5 px-4 text-center text-xs mt-auto">
       <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-        <span>© LabPeps — Todos os direitos reservados</span>
+        <span>© LABPEPS — Todos os direitos reservados</span>
         <span>
-          Desenvolvido pela <strong class="text-emerald-700 font-bold">Tonelada Tecnologia</strong> — <span class="italic">uma tecnologia de peso</span>.
+          Desenvolvido pela <strong class="text-amber-400 font-bold">Tonelada Tecnologia</strong> — <span class="italic">uma tecnologia de peso</span>.
         </span>
       </div>
     </footer>
@@ -323,7 +384,7 @@
       <div class="flex justify-between items-start gap-3 border-b border-sky-200 pb-3.5 shrink-0">
         <div>
           <div class="flex items-center gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-sky-100 text-sky-900">🛒 Carrinho LabPeps</span>
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-sky-100 text-sky-900">🛒 Carrinho LABPEPS</span>
             <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-600 text-white">Venda Direta</span>
           </div>
           <h2 class="text-lg font-bold text-slate-900 mt-1">Revisar Pedido e Enviar para o WhatsApp</h2>
@@ -339,7 +400,7 @@
     <div class="bg-white border border-sky-200 rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="px-6 py-4 border-b border-sky-200 flex items-center justify-between shrink-0">
         <div>
-          <h2 class="text-lg font-bold text-slate-900">Meus Pedidos — LabPeps</h2>
+          <h2 class="text-lg font-bold text-slate-900">Meus Pedidos — LABPEPS</h2>
           <p id="myOrdersSubtitle" class="text-xs text-slate-500"></p>
         </div>
         <button type="button" onclick="closeMyOrdersModal()" class="text-slate-500 hover:opacity-75 text-2xl leading-none">&times;</button>
@@ -353,7 +414,7 @@
     <div class="bg-white border border-sky-200 rounded-2xl max-w-6xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="px-6 py-4 border-b border-sky-200 flex items-center justify-between gap-2 shrink-0">
         <div>
-          <h2 class="text-lg font-bold text-slate-900">Painel Administrativo — LabPeps</h2>
+          <h2 class="text-lg font-bold text-slate-900">Painel Administrativo — LABPEPS</h2>
           <p id="loggedAdminBanner" class="hidden text-xs text-emerald-600 font-medium"></p>
         </div>
         <div class="flex items-center gap-3">
@@ -369,7 +430,7 @@
         <p class="text-sm text-slate-500 text-center">Entre com seu E-mail e Senha individual de Administrador.</p>
         <div>
           <label class="block text-xs text-slate-700 mb-1">E-mail do Administrador</label>
-          <input id="adminEmailInput" type="email" value="admin@labpeps.com" placeholder="admin@labpeps.com"
+          <input id="adminEmailInput" type="email" value="admin@betaoimports.com" placeholder="admin@betaoimports.com"
             class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-4 py-2.5 text-sm outline-none" />
         </div>
         <div>
@@ -453,7 +514,7 @@
           <div id="view-products" class="hidden space-y-6">
             <div class="bg-sky-50/80 border border-sky-200 text-slate-800 rounded-xl p-4 space-y-1.5 text-xs">
               <div class="flex items-center gap-2 text-sky-800 font-bold">
-                <span>📘 Cadastro de Peptídeos e Controle de Peças em Estoque — LabPeps</span>
+                <span>📘 Cadastro de Peptídeos e Controle de Peças em Estoque — LABPEPS</span>
               </div>
               <p class="text-slate-700 leading-relaxed">
                 Informe o <strong>Nome do Peptídeo</strong>, o <strong>Valor Unitário (R$)</strong> e a <strong>Quantidade em Estoque (peças)</strong>. A cada venda finalizada, o estoque é descontado automaticamente e você recebe alerta assim que restarem <strong>5 peças ou menos</strong>.
@@ -463,8 +524,8 @@
             <form onsubmit="addSingleProduct(event)" class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4 space-y-3">
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                 <div class="lg:col-span-2">
-                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">Nome do Peptídeo / Produto *</label>
-                  <input id="prodName" type="text" required placeholder="Ex: BPC-157 5mg"
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">Nome do Produto *</label>
+                  <input id="prodName" type="text" required placeholder="Ex: Produto Importado Premium"
                     class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
                 </div>
                 <div>
@@ -478,22 +539,46 @@
                     class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">Categoria & Salvar</label>
-                  <div class="flex gap-2">
-                    <input id="prodCategory" type="text" placeholder="Ex: Peptídeos"
-                      class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
-                    <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shrink-0">
-                      Salvar
-                    </button>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">Categoria</label>
+                  <input id="prodCategory" type="text" placeholder="Ex: Peptídeos"
+                    class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Discriminação / Descrição do Produto</label>
+                <textarea id="prodDescription" rows="2" placeholder="Ex: Concentração, apresentação, procedência, modo de conservação ou detalhes técnicos..."
+                  class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none"></textarea>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end pt-1 border-t border-sky-100">
+                <div class="sm:col-span-5">
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">📷 Foto do Produto (Arquivo do celular/PC)</label>
+                  <input id="prodImageFile" type="file" accept="image/*" onchange="handleNewProductImageFile(event)"
+                    class="w-full bg-sky-50/60 border border-sky-200 text-slate-700 rounded-lg px-2.5 py-1.5 text-xs file:mr-2.5 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-amber-500 file:text-zinc-950 hover:file:bg-amber-400 cursor-pointer" />
+                </div>
+                <div class="sm:col-span-4">
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">Ou Link / URL da Foto (opcional)</label>
+                  <input id="prodImageUrl" type="text" oninput="handleNewProductImageUrl(this.value)" placeholder="https://... ou foto.jpg"
+                    class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
+                </div>
+                <div class="sm:col-span-3 flex items-center justify-end gap-2">
+                  <div id="newProdImgPreviewBox" class="hidden w-10 h-10 rounded-lg border border-sky-300 overflow-hidden shrink-0 bg-zinc-900 flex items-center justify-center relative group">
+                    <img id="newProdImgPreview" src="" alt="Prévia" class="w-full h-full object-cover" />
+                    <button type="button" onclick="clearNewProductImage()" title="Remover foto" class="absolute inset-0 bg-black/60 text-white text-[10px] font-bold opacity-0 group-hover:opacity-100 flex items-center justify-center">✕</button>
                   </div>
+                  <button type="submit" class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shrink-0 shadow-sm">
+                    + Cadastrar Produto
+                  </button>
                 </div>
               </div>
             </form>
+            <input id="hiddenEditProductImageInput" type="file" accept="image/*" class="hidden" onchange="handleExistingProductImageChange(event)" />
 
             <div class="overflow-x-auto border border-sky-200 rounded-xl">
               <table class="w-full text-left text-xs">
                 <thead class="bg-sky-50/80 text-slate-600 border-b border-sky-200">
                   <tr>
+                    <th class="p-3 w-14">Foto</th>
                     <th class="p-3">Peptídeo / Produto (A–Z)</th>
                     <th class="p-3">Categoria</th>
                     <th class="p-3">Preço Unitário</th>
@@ -510,11 +595,11 @@
           <div id="view-bulk" class="hidden space-y-4">
             <div class="bg-sky-50/80 border border-sky-200 text-slate-800 rounded-xl p-4 space-y-2 text-xs">
               <div class="flex items-center gap-2 text-sky-800 font-bold">
-                <span>📗 Instruções para Cadastro em Lote (+100 Produtos) — LabPeps</span>
+                <span>📗 Instruções para Cadastro em Lote (+100 Produtos) — LABPEPS</span>
               </div>
               <p class="text-slate-700">Coloque <strong>1 produto por linha</strong> separando os 4 campos por <strong>ponto e vírgula (<code>;</code>)</strong>:</p>
               <p class="font-mono text-sky-900 bg-white p-2 rounded border border-sky-200">
-                Nome do Produto; Preço Unitário; Quantidade em Estoque; Categoria
+                Nome do Produto; Preço Unitário; Quantidade em Estoque; Categoria; URL da Foto (opcional)
               </p>
             </div>
 
@@ -532,7 +617,7 @@
           <div id="view-clients" class="hidden space-y-4">
             <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h3 class="font-bold text-slate-900 text-sm">Base de Clientes Cadastrados na LabPeps</h3>
+                <h3 class="font-bold text-slate-900 text-sm">Base de Clientes Cadastrados na LABPEPS</h3>
                 <p class="text-xs text-slate-500">Consulte nome, e-mail, WhatsApp e histórico de compras de cada cliente.</p>
               </div>
               <input id="adminClientSearch" type="text" oninput="renderAdminClients()" placeholder="Buscar cliente por nome, e-mail ou WhatsApp..."
@@ -556,12 +641,12 @@
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp da LabPeps (com DDD) *</label>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1">WhatsApp da LABPEPS (com DDD) *</label>
                   <input id="settingStoreWhatsapp" type="text" placeholder="Ex: 5511999998888"
                     class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs font-mono outline-none" />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Status de Vendas da Loja *</label>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1">Status de Vendas da Loja *</label>
                   <select id="settingStoreOpen" class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs font-semibold">
                     <option value="OPEN">● Loja ABERTA (Recebendo Pedidos)</option>
                     <option value="CLOSED">● Loja PAUSADA (Somente Consulta)</option>
@@ -570,7 +655,7 @@
               </div>
 
               <button type="button" onclick="saveSettings()" class="w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition shadow-sm">
-                Salvar Configurações da LabPeps (Exige Senha Admin)
+                Salvar Configurações da LABPEPS (Exige Senha Admin)
               </button>
             </div>
           </div>
@@ -579,7 +664,7 @@
           <div id="view-admins" class="hidden space-y-6">
             <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4 space-y-3">
               <div>
-                <h3 class="font-bold text-sm text-slate-900">Cadastrar Novo Administrador (LabPeps)</h3>
+                <h3 class="font-bold text-sm text-slate-900">Cadastrar Novo Administrador (LABPEPS)</h3>
                 <p class="text-xs text-slate-500">Cada administrador terá login individual e suas ações ficarão registradas no log de auditoria.</p>
               </div>
               <form onsubmit="addNewAdmin(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
@@ -631,8 +716,49 @@
     </div>
   </div>
 
-  <!-- Firebase SDK + Lógica Completa LabPeps -->
-  <script type="module">
+  <!-- Firebase SDK + Lógica Completa LABPEPS -->
+  <script>
+  window.openAdminModal = function () {
+    const el = document.getElementById("adminModal");
+    if (el) el.classList.remove("hidden");
+  };
+  window.closeAdminModal = function () {
+    const el = document.getElementById("adminModal");
+    if (el) el.classList.add("hidden");
+  };
+  window.openCartModal = function () {
+    if (typeof window.renderCartModal === "function") window.renderCartModal();
+    const el = document.getElementById("cartModal");
+    if (el) el.classList.remove("hidden");
+  };
+  window.closeCartModal = function () {
+    const el = document.getElementById("cartModal");
+    if (el) el.classList.add("hidden");
+  };
+  window.openMyOrdersModal = function () {
+    if (typeof window.renderMyOrders === "function") window.renderMyOrders();
+    const el = document.getElementById("myOrdersModal");
+    if (el) el.classList.remove("hidden");
+  };
+  window.closeMyOrdersModal = function () {
+    const el = document.getElementById("myOrdersModal");
+    if (el) el.classList.add("hidden");
+  };
+  window.switchGateAuthMode = function (mode) {
+    const isRegister = mode === "register";
+    const regForm = document.getElementById("gateRegisterForm");
+    const loginForm = document.getElementById("gateLoginForm");
+    const tabReg = document.getElementById("gateTabRegister");
+    const tabLogin = document.getElementById("gateTabLogin");
+    if (regForm) regForm.classList.toggle("hidden", !isRegister);
+    if (loginForm) loginForm.classList.toggle("hidden", isRegister);
+    const activeCls = "text-sm font-bold text-amber-400 border-b-2 border-amber-400 pb-1";
+    const inactiveCls = "text-sm font-bold text-zinc-400 hover:text-zinc-200 pb-1";
+    if (tabReg) tabReg.className = isRegister ? activeCls : inactiveCls;
+    if (tabLogin) tabLogin.className = !isRegister ? activeCls : inactiveCls;
+  };
+</script>
+<script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import {
       getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc,
@@ -661,8 +787,8 @@
       config: "labpeps_config"
     };
 
-    const BRAND_NAME = "LabPeps";
-    const STORAGE_PREFIX = "labpeps";
+    const BRAND_NAME = "LABPEPS";
+    const STORAGE_PREFIX = "labpeps_store";
     const LOW_STOCK_THRESHOLD = 5;
 
     let products = [];
@@ -714,6 +840,7 @@
         mainApp.classList.add("hidden");
       }
       updateStoreStatusUI();
+      renderInstitutionalAndCoaUI();
       updateCartUI();
     }
 
@@ -740,8 +867,8 @@
       document.getElementById("gateRegisterForm").classList.toggle("hidden", !isRegister);
       document.getElementById("gateLoginForm").classList.toggle("hidden", isRegister);
 
-      const activeCls = "text-sm font-bold text-sky-800 border-b-2 border-emerald-600 pb-1";
-      const inactiveCls = "text-sm font-bold text-slate-400 hover:text-slate-700 pb-1";
+      const activeCls = "text-sm font-bold text-amber-400 border-b-2 border-amber-400 pb-1";
+      const inactiveCls = "text-sm font-bold text-zinc-400 hover:text-zinc-200 pb-1";
 
       document.getElementById("gateTabRegister").className = isRegister ? activeCls : inactiveCls;
       document.getElementById("gateTabLogin").className = !isRegister ? activeCls : inactiveCls;
@@ -1049,7 +1176,9 @@
 
           ${summary.items.map(({ product: p, qty, stock, exceedsStock, subtotal }) => `
             <div class="bg-white border ${exceedsStock ? 'border-red-400' : 'border-sky-200/80'} shadow-sm rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="space-y-0.5">
+              <div class="flex items-center gap-3">
+                ${p.imageUrl ? `<img src="${p.imageUrl}" alt="${p.name}" onerror="this.style.display='none';" class="w-12 h-12 rounded-lg object-cover border border-sky-200 bg-zinc-950 shrink-0" />` : ''}
+                <div class="space-y-0.5">
                 <div class="flex items-center gap-2">
                   ${p.category ? `<span class="text-[10px] font-semibold text-sky-800 uppercase">${p.category}</span>` : ''}
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded ${stock <= LOW_STOCK_THRESHOLD ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
@@ -1061,6 +1190,7 @@
                   Valor unitário: <strong class="text-slate-900">${formatBRL(p.price)}</strong> •
                   Subtotal (${qty}x): <strong class="text-emerald-700">${formatBRL(subtotal)}</strong>
                 </p>
+                </div>
               </div>
 
               <div class="flex items-center justify-between sm:justify-end gap-3">
@@ -1083,17 +1213,25 @@
             class="w-full bg-white border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
         </div>
 
-        <div class="bg-white border-2 border-emerald-400/70 shadow-sm rounded-2xl p-4 space-y-2 text-xs sm:text-sm">
-          <div class="flex justify-between text-slate-500">
+        <div class="bg-zinc-950 text-zinc-100 border border-amber-500/40 shadow-sm rounded-2xl p-4 space-y-2 text-xs sm:text-sm">
+          <div class="flex justify-between text-zinc-300">
             <span>Quantidade total de peças:</span>
-            <strong class="text-slate-900">${summary.totalPieces} unidade(s)</strong>
+            <strong class="text-white">${summary.totalPieces} unidade(s)</strong>
           </div>
-          <div class="flex justify-between border-t border-sky-200 pt-2 items-center">
-            <span class="font-bold text-slate-900">VALOR TOTAL DOS PRODUTOS:</span>
-            <span class="text-lg sm:text-xl font-extrabold text-emerald-600">${formatBRL(summary.totalAmount)}</span>
+          <div class="flex justify-between text-zinc-300">
+            <span>Pagamento no Cartão:</span>
+            <strong class="text-amber-400">Sujeito ao custo da operadora</strong>
           </div>
-          <p class="text-[11px] text-slate-500 pt-0.5 leading-relaxed">
-            * Ao clicar no botão abaixo, seu pedido será registrado no sistema (reservando as peças do estoque) e você será redirecionado automaticamente ao <strong>WhatsApp da LabPeps</strong> com a lista completa para finalizar o pagamento e o envio.
+          <div class="flex justify-between text-zinc-300">
+            <span>Frete / Envio:</span>
+            <strong class="text-amber-400">A combinar ao fechar a compra</strong>
+          </div>
+          <div class="flex justify-between border-t border-zinc-800 pt-2 items-center">
+            <span class="font-bold text-white">SUBTOTAL DOS PRODUTOS:</span>
+            <span class="text-lg sm:text-xl font-extrabold text-amber-400">${formatBRL(summary.totalAmount)}</span>
+          </div>
+          <p class="text-[11px] text-zinc-400 pt-0.5 leading-relaxed">
+            * Aceitamos <strong>cartão com o custo da operadora</strong> e o <strong>envio é a combinar ao fechar a compra</strong>. Ao clicar abaixo, seu pedido é registrado, o estoque é reservado e a lista vai direto para o WhatsApp da <strong>LABPEPS</strong>.
           </p>
         </div>
 
@@ -1144,7 +1282,7 @@
       }
 
       try {
-        const orderCode = `LP-${String(Date.now()).slice(-6)}`;
+        const orderCode = `LBP-${String(Date.now()).slice(-6)}`;
         const nowMs = Date.now();
 
         const orderItems = summary.items.map(({ product: p, qty, subtotal }) => ({
@@ -1206,12 +1344,16 @@ ${itemsLines}
 `;
         waText += `*Total de Peças:* ${summary.totalPieces} un.
 `;
-        waText += `*Valor Total:* *${formatBRL(summary.totalAmount)}*
+        waText += `*Subtotal dos Produtos:* *${formatBRL(summary.totalAmount)}*
+`;
+        waText += `*Cartão:* Aceita cartão com o custo da operadora
+`;
+        waText += `*Envio:* A combinar ao fechar a compra
 `;
         if (note) waText += `*Observação / CEP:* ${note}
 `;
         waText += `
-Aguardo as instruções para pagamento e envio!`;
+Aguardo as instruções para combinar o envio e o pagamento!`;
 
         const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}`;
 
@@ -1311,9 +1453,16 @@ Aguardo as instruções para pagamento e envio!`;
                 </div>
               ` : ''}
 
+              ${p.imageUrl ? `
+                <div class="mt-3 w-full h-44 rounded-xl overflow-hidden border border-sky-200/80 bg-zinc-950 flex items-center justify-center">
+                  <img src="${p.imageUrl}" alt="${p.name}" onerror="this.parentElement.style.display='none';" class="w-full h-full object-cover" />
+                </div>
+              ` : ''}
+
               <div class="mt-3">
                 ${p.category ? `<span class="text-[11px] text-sky-800 font-semibold uppercase tracking-wider">${p.category}</span>` : ''}
                 <h3 class="font-bold text-slate-900 text-base leading-snug mt-0.5">${p.name}</h3>
+                ${p.description ? `<p class="text-xs text-slate-600 mt-1.5 leading-relaxed bg-sky-50/70 border border-sky-100 rounded-lg p-2">${p.description}</p>` : ''}
               </div>
 
               <div class="mt-3.5 bg-emerald-50/50 p-3.5 rounded-xl border border-sky-200 flex items-center justify-between">
@@ -1514,16 +1663,16 @@ Aguardo as instruções para pagamento e envio!`;
 
       let found = admins.find(a => (a.email || "").toLowerCase() === email && a.password === pass);
 
-      if (!found && admins.length === 0 && email === "admin@labpeps.com" && pass === "admin123") {
+      if (!found && admins.length === 0 && email === "admin@betaoimports.com" && pass === "admin123") {
         try {
           const docRef = await addDoc(collection(db, COL.admins), {
             name: "Admin Principal",
-            email: "admin@labpeps.com",
+            email: "admin@betaoimports.com",
             password: "admin123",
             isMaster: true,
             createdAtMs: Date.now()
           });
-          found = { id: docRef.id, name: "Admin Principal", email: "admin@labpeps.com", password: "admin123" };
+          found = { id: docRef.id, name: "Admin Principal", email: "admin@betaoimports.com", password: "admin123" };
         } catch (err) {
           alert("Erro de permissão no Firestore! Verifique as Regras do Firebase.");
           return;
@@ -1538,6 +1687,8 @@ Aguardo as instruções para pagamento e envio!`;
       currentAdmin = found;
       localStorage.setItem(STORAGE_PREFIX + "_admin_id", found.id);
       updateAdminHeaderState();
+      renderInstitutionalAndCoaUI();
+      checkExpiredReservationsAndNotifyAdmins();
       updateLowStockAlertsUI();
       updateWelcomeGateVisibility();
       renderCatalog();
@@ -1551,6 +1702,8 @@ Aguardo as instruções para pagamento e envio!`;
       currentAdmin = null;
       localStorage.removeItem(STORAGE_PREFIX + "_admin_id");
       updateAdminHeaderState();
+      renderInstitutionalAndCoaUI();
+      checkExpiredReservationsAndNotifyAdmins();
       updateLowStockAlertsUI();
       updateWelcomeGateVisibility();
       renderCatalog();
@@ -1597,6 +1750,116 @@ Aguardo as instruções para pagamento e envio!`;
       if (tab === "admins") renderAdminsAndAudit();
     };
 
+    // --- COMPRESSÃO E GERENCIAMENTO DE FOTOS DOS PRODUTOS ---
+    let pendingNewProductImage = "";
+    let editingImageProductId = null;
+    let editingImageProductName = "";
+
+    function compressImageFileToDataUrl(file, maxSize = 680, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxSize || height > maxSize) {
+              if (width > height) {
+                height = Math.round((height * maxSize) / width);
+                width = maxSize;
+              } else {
+                width = Math.round((width * maxSize) / height);
+                height = maxSize;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function updateNewProductPreviewUI(src) {
+      const box = document.getElementById("newProdImgPreviewBox");
+      const img = document.getElementById("newProdImgPreview");
+      if (!box || !img) return;
+      if (src) {
+        img.src = src;
+        box.classList.remove("hidden");
+      } else {
+        img.src = "";
+        box.classList.add("hidden");
+      }
+    }
+
+    window.handleNewProductImageFile = async function (e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFileToDataUrl(file);
+        pendingNewProductImage = compressed;
+        const urlInput = document.getElementById("prodImageUrl");
+        if (urlInput) urlInput.value = "";
+        updateNewProductPreviewUI(compressed);
+      } catch (err) {
+        alert("Não foi possível processar a imagem selecionada.");
+      }
+    };
+
+    window.handleNewProductImageUrl = function (val) {
+      const clean = (val || "").trim();
+      pendingNewProductImage = clean;
+      const fileInput = document.getElementById("prodImageFile");
+      if (fileInput && clean) fileInput.value = "";
+      updateNewProductPreviewUI(clean);
+    };
+
+    window.clearNewProductImage = function () {
+      pendingNewProductImage = "";
+      const fileInput = document.getElementById("prodImageFile");
+      const urlInput = document.getElementById("prodImageUrl");
+      if (fileInput) fileInput.value = "";
+      if (urlInput) urlInput.value = "";
+      updateNewProductPreviewUI("");
+    };
+
+    window.triggerEditProductImage = function (productId, prodName) {
+      if (!verifyCurrentAdminPassword()) return;
+      editingImageProductId = productId;
+      editingImageProductName = prodName;
+      const input = document.getElementById("hiddenEditProductImageInput");
+      if (input) {
+        input.value = "";
+        input.click();
+      }
+    };
+
+    window.handleExistingProductImageChange = async function (e) {
+      const file = e.target.files?.[0];
+      if (!file || !editingImageProductId) return;
+      try {
+        const compressed = await compressImageFileToDataUrl(file);
+        await updateDoc(doc(db, COL.products, editingImageProductId), {
+          imageUrl: compressed,
+          updatedAtMs: Date.now()
+        });
+        await logAdminAudit("Atualizou foto do produto", `Produto: ${editingImageProductName}`);
+        alert(`Foto de "${editingImageProductName}" atualizada com sucesso!`);
+      } catch (err) {
+        alert("Erro ao salvar a foto do produto: " + err.message);
+      } finally {
+        editingImageProductId = null;
+        editingImageProductName = "";
+      }
+    };
+
     // --- CRUD PRODUTOS & ESTOQUE ---
     window.addSingleProduct = async function (e) {
       e.preventDefault();
@@ -1604,23 +1867,28 @@ Aguardo as instruções para pagamento e envio!`;
       const price = Number(document.getElementById("prodPrice").value);
       const stock = parseInt(document.getElementById("prodStock").value, 10);
       const category = document.getElementById("prodCategory").value.trim() || "Peptídeos";
+      const imageUrl = pendingNewProductImage || (document.getElementById("prodImageUrl")?.value || "").trim();
 
       if (!name || isNaN(price) || price <= 0 || isNaN(stock) || stock < 0) {
         alert("Preencha corretamente o nome, preço unitário e peças em estoque.");
         return;
       }
 
+      const description = (document.getElementById("prodDescription")?.value || "").trim();
       await addDoc(collection(db, COL.products), {
         name,
         price,
         stock,
         category,
+        description,
+        imageUrl,
         createdAtMs: Date.now(),
         createdAt: serverTimestamp()
       });
 
-      await logAdminAudit("Cadastrou peptídeo", `Produto: ${name} | Preço: ${formatBRL(price)} | Estoque: ${stock} un.`);
+      await logAdminAudit("Cadastrou produto", `Produto: ${name} | Preço: ${formatBRL(price)} | Estoque: ${stock} un. | Foto: ${imageUrl ? 'Sim' : 'Não'}`);
       e.target.reset();
+      clearNewProductImage();
       alert(`Produto "${name}" cadastrado na ${BRAND_NAME} com ${stock} peça(s) em estoque!`);
     };
 
@@ -1685,6 +1953,7 @@ Digite o novo valor (use ponto para centavos, ex: 380.00):`, Number(currentPrice
         const price = Number((parts[1] || "").replace(",", "."));
         const stock = parseInt(parts[2], 10);
         const category = parts[3] || "Peptídeos";
+        const imageUrl = parts[4] || "";
 
         if (!name || isNaN(price) || price <= 0 || isNaN(stock) || stock < 0) continue;
 
@@ -1693,6 +1962,7 @@ Digite o novo valor (use ponto para centavos, ex: 380.00):`, Number(currentPrice
           price,
           stock,
           category,
+          imageUrl,
           createdAtMs: Date.now(),
           createdAt: serverTimestamp()
         });
@@ -1719,11 +1989,21 @@ Digite o novo valor (use ponto para centavos, ex: 380.00):`, Number(currentPrice
 
         return `
           <tr>
+            <td class="p-2.5">
+              ${p.imageUrl
+                ? `<img src="${p.imageUrl}" alt="${p.name}" onerror="this.style.display='none';" class="w-10 h-10 rounded-lg object-cover border border-sky-200 bg-zinc-950" />`
+                : `<div class="w-10 h-10 rounded-lg border border-dashed border-slate-300 bg-slate-50 flex items-center justify-center text-[10px] text-slate-400">Sem foto</div>`
+              }
+            </td>
             <td class="p-3 font-bold text-slate-900">${p.name}</td>
             <td class="p-3 text-slate-500">${p.category || '-'}</td>
             <td class="p-3 text-sky-900 font-bold">${formatBRL(p.price)}</td>
             <td class="p-3">${stockBadge}</td>
             <td class="p-3 text-right space-x-1.5 whitespace-nowrap">
+              <button type="button" onclick="triggerEditProductImage('${p.id}', '${p.name.replace(/'/g, "")}')"
+                class="px-2.5 py-1 rounded bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-[11px] font-bold">
+                📷 Foto
+              </button>
               <button type="button" onclick="editProductStock('${p.id}', '${p.name.replace(/'/g, "")}', ${stock})"
                 class="px-2.5 py-1 rounded bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 text-[11px] font-bold">
                 Alterar Estoque
@@ -1731,6 +2011,10 @@ Digite o novo valor (use ponto para centavos, ex: 380.00):`, Number(currentPrice
               <button type="button" onclick="editProductPrice('${p.id}', '${p.name.replace(/'/g, "")}', ${Number(p.price || 0)})"
                 class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px] font-medium">
                 Editar Valor
+              </button>
+              <button type="button" onclick="editProductDescription('${p.id}', '${p.name.replace(/'/g, "")}')"
+                class="px-2.5 py-1 rounded bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-[11px] font-medium">
+                Discriminação
               </button>
               <button type="button" onclick="deleteProduct('${p.id}', '${p.name.replace(/'/g, "")}')"
                 class="px-2.5 py-1 rounded bg-red-500/15 hover:bg-red-500/25 text-red-500 border border-red-500/30 text-[11px] font-medium">
@@ -2027,7 +2311,7 @@ Digite o novo valor (use ponto para centavos, ex: 380.00):`, Number(currentPrice
       const storeStatus = document.getElementById("settingStoreOpen").value;
 
       if (!storeWhatsapp) {
-        alert("Informe o WhatsApp oficial da LabPeps que receberá os pedidos.");
+        alert("Informe o WhatsApp oficial da LABPEPS que receberá os pedidos.");
         return;
       }
 
@@ -2036,6 +2320,153 @@ Digite o novo valor (use ponto para centavos, ex: 380.00):`, Number(currentPrice
       alert(`Configurações da ${BRAND_NAME} salvas com sucesso!`);
     };
 
+
+    const ONE_HOUR_MS = 60 * 60 * 1000;
+    let lastNotifiedOrderId = localStorage.getItem(STORAGE_PREFIX + "_last_notified_order") || "";
+    let processingExpiredOrderIds = new Set();
+
+    window.dismissNewPurchaseAlert = function () {
+      const banner = document.getElementById("adminNewPurchaseAlert");
+      if (banner) banner.classList.add("hidden");
+    };
+
+    async function checkExpiredReservationsAndNotifyAdmins() {
+      const now = Date.now();
+
+      // 1. Aviso para administradores a cada nova compra
+      if (currentAdmin && orders.length > 0) {
+        const latestOrder = [...orders]
+          .filter(o => o.status !== "CANCELLED")
+          .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0))[0];
+
+        if (latestOrder && latestOrder.id !== lastNotifiedOrderId && (now - (latestOrder.createdAtMs || 0) < 24 * ONE_HOUR_MS)) {
+          lastNotifiedOrderId = latestOrder.id;
+          localStorage.setItem(STORAGE_PREFIX + "_last_notified_order", latestOrder.id);
+          const banner = document.getElementById("adminNewPurchaseAlert");
+          const txt = document.getElementById("adminNewPurchaseText");
+          if (banner && txt) {
+            txt.textContent = `Pedido #${latestOrder.orderCode} de ${latestOrder.clientName} no valor de ${formatBRL(latestOrder.totalAmount)} (${latestOrder.totalPieces || 1} peça(s)).`;
+            banner.classList.remove("hidden");
+          }
+        }
+      }
+
+      // 2. Depois de 1h, produto não finalizado volta para o estoque
+      const pendingExpired = orders.filter(o =>
+        o.status === "PENDING" &&
+        !o.stockReturnedAfter1h &&
+        o.createdAtMs &&
+        (now - Number(o.createdAtMs)) >= ONE_HOUR_MS &&
+        !processingExpiredOrderIds.has(o.id)
+      );
+
+      for (const ord of pendingExpired) {
+        processingExpiredOrderIds.add(ord.id);
+        try {
+          for (const it of (ord.items || [])) {
+            const prod = products.find(p => p.id === it.productId);
+            if (prod) {
+              await updateDoc(doc(db, COL.products, prod.id), {
+                stock: Number(prod.stock || 0) + Number(it.qty || 0),
+                updatedAtMs: now
+              });
+            }
+          }
+          await updateDoc(doc(db, COL.orders, ord.id), {
+            status: "EXPIRED_RETURNED",
+            stockReturnedAfter1h: true,
+            updatedAtMs: now
+          });
+        } catch (err) {
+          console.error("Erro ao devolver estoque após 1h:", err);
+        } finally {
+          processingExpiredOrderIds.delete(ord.id);
+        }
+      }
+    }
+
+    window.editProductDescription = async function (productId, prodName) {
+      if (!verifyCurrentAdminPassword()) return;
+      const prod = products.find(p => p.id === productId);
+      const currentDesc = prod?.description || "";
+      const nextDesc = prompt(`Discriminação / Descrição de "${prodName}":`, currentDesc);
+      if (nextDesc === null) return;
+      await updateDoc(doc(db, COL.products, productId), {
+        description: nextDesc.trim(),
+        updatedAtMs: Date.now()
+      });
+      await logAdminAudit("Atualizou discriminação do produto", `Produto: ${prodName}`);
+    };
+
+    function renderInstitutionalAndCoaUI() {
+      const instEl = document.getElementById("institutionalLabpepsContent");
+      if (instEl) {
+        instEl.textContent = storeConfig.labpepsInstitutional ||
+          "A LABPEPS atua com rigor técnico, rastreabilidade e compromisso com a qualidade, reunindo padrões de controle analítico e transparência em cada lote disponibilizado.";
+      }
+
+      const btnInst = document.getElementById("btnEditInstitutional");
+      const btnCoa = document.getElementById("btnAddCoaDoc");
+      if (btnInst) btnInst.classList.toggle("hidden", !currentAdmin);
+      if (btnCoa) btnCoa.classList.toggle("hidden", !currentAdmin);
+
+      const coaContainer = document.getElementById("coaDocumentsList");
+      const docs = Array.isArray(storeConfig.coaDocuments) ? storeConfig.coaDocuments : [];
+      if (coaContainer) {
+        if (docs.length === 0) {
+          coaContainer.innerHTML = `
+            <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-zinc-400">
+              Nenhum documento COA anexado até o momento. Administradores podem adicionar COAs aqui.
+            </div>
+          `;
+        } else {
+          coaContainer.innerHTML = docs.map((d, idx) => `
+            <div class="bg-zinc-950 border border-amber-500/30 rounded-xl p-4 flex flex-col justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-bold uppercase text-amber-400">COA • Lote/Ref: ${d.lot || "Geral"}</span>
+                <h3 class="font-bold text-white text-sm mt-0.5">${d.title}</h3>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-zinc-800">
+                ${d.url ? `<a href="${d.url}" target="_blank" class="text-amber-400 hover:underline font-semibold">Abrir Documento COA &rarr;</a>` : `<span class="text-zinc-500">Documento sem link</span>`}
+                ${currentAdmin ? `<button type="button" onclick="removeCoaDocument(${idx})" class="text-red-400 hover:text-red-300 text-[11px] font-semibold">Excluir</button>` : ''}
+              </div>
+            </div>
+          `).join("");
+        }
+      }
+    }
+
+    window.editInstitutionalLabpeps = async function () {
+      if (!verifyCurrentAdminPassword()) return;
+      const currentText = document.getElementById("institutionalLabpepsContent")?.textContent || "";
+      const nextText = prompt("Edite o texto institucional de apresentação da LABPEPS:", currentText);
+      if (nextText === null) return;
+      await setDoc(doc(db, COL.config, "store"), { labpepsInstitutional: nextText.trim() }, { merge: true });
+      await logAdminAudit("Atualizou apresentação institucional LABPEPS", "Texto institucional atualizado");
+    };
+
+    window.addCoaDocument = async function () {
+      if (!verifyCurrentAdminPassword()) return;
+      const title = prompt("Nome / Título do documento COA (ex: COA BPC-157 Lote 2026-A):");
+      if (!title || !title.trim()) return;
+      const lot = prompt("Código do Lote ou Produto (opcional):") || "";
+      const url = prompt("Link / URL do documento COA (PDF/imagem/drive, opcional):") || "";
+
+      const docs = Array.isArray(storeConfig.coaDocuments) ? [...storeConfig.coaDocuments] : [];
+      docs.push({ title: title.trim(), lot: lot.trim(), url: url.trim() });
+      await setDoc(doc(db, COL.config, "store"), { coaDocuments: docs }, { merge: true });
+      await logAdminAudit("Adicionou documento COA", `COA: ${title.trim()}`);
+    };
+
+    window.removeCoaDocument = async function (index) {
+      if (!verifyCurrentAdminPassword()) return;
+      const docs = Array.isArray(storeConfig.coaDocuments) ? [...storeConfig.coaDocuments] : [];
+      const removed = docs[index];
+      docs.splice(index, 1);
+      await setDoc(doc(db, COL.config, "store"), { coaDocuments: docs }, { merge: true });
+      await logAdminAudit("Removeu documento COA", `COA removido: ${removed?.title || index}`);
+    };
+    
     // --- LISTENERS TEMPO REAL (FIRESTORE) ---
     onSnapshot(doc(db, COL.config, "store"), (snap) => {
       if (snap.exists()) {
@@ -2058,6 +2489,7 @@ Digite o novo valor (use ponto para centavos, ex: 380.00):`, Number(currentPrice
       }
 
       updateStoreStatusUI();
+      renderInstitutionalAndCoaUI();
       renderCatalog();
       renderCartModal();
       updateCartUI();
@@ -2068,7 +2500,7 @@ Digite o novo valor (use ponto para centavos, ex: 380.00):`, Number(currentPrice
         try {
           await addDoc(collection(db, COL.admins), {
             name: "Admin Principal",
-            email: "admin@labpeps.com",
+            email: "admin@betaoimports.com",
             password: "admin123",
             isMaster: true,
             createdAtMs: Date.now()
@@ -2081,6 +2513,8 @@ Digite o novo valor (use ponto para centavos, ex: 380.00):`, Number(currentPrice
       if (savedAdminId) {
         currentAdmin = admins.find(a => a.id === savedAdminId) || null;
         updateAdminHeaderState();
+      renderInstitutionalAndCoaUI();
+      checkExpiredReservationsAndNotifyAdmins();
         updateLowStockAlertsUI();
         updateWelcomeGateVisibility();
       }
@@ -2124,7 +2558,12 @@ Digite o novo valor (use ponto para centavos, ex: 380.00):`, Number(currentPrice
       renderMyOrders();
       renderAdminOrders();
       renderAdminClients();
+      checkExpiredReservationsAndNotifyAdmins();
     });
+
+    setInterval(() => {
+      checkExpiredReservationsAndNotifyAdmins();
+    }, 60000);
   </script>
 </body>
 </html>
