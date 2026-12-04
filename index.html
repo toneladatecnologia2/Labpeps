@@ -493,6 +493,29 @@
           <div id="view-orders" class="hidden space-y-5">
             <div id="adminOrdersSummaryCards" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
 
+            <!-- Consulta Rápida de Pedido por Extenso (pelo Número) -->
+            <div class="bg-gradient-to-r from-sky-50 to-emerald-50/70 border-2 border-sky-300 shadow-sm rounded-xl p-4 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-bold text-slate-900 text-sm">🔎 Consultar Pedido por Extenso (pelo Número)</h3>
+                  <p class="text-xs text-slate-600">Informe o número do pedido (ex: <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-sky-200">LBP-123456</code> ou apenas <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-sky-200">123456</code>) para visualizar a ficha completa por extenso e copiar o resumo.</p>
+                </div>
+              </div>
+              <form onsubmit="lookupOrderByNumber(event)" class="flex flex-col sm:flex-row gap-2">
+                <input id="adminLookupOrderInput" type="text" placeholder="Digite o número do pedido (ex: LBP-123456 ou 123456)..."
+                  class="flex-1 bg-white border border-sky-300 focus:border-emerald-600 text-slate-900 rounded-lg px-3.5 py-2 text-xs font-mono outline-none" />
+                <div class="flex gap-2">
+                  <button type="submit" class="px-4 py-2 rounded-lg bg-sky-900 hover:bg-sky-800 text-white font-bold text-xs shrink-0 shadow-sm">
+                    Verificar Pedido por Extenso
+                  </button>
+                  <button type="button" id="adminLookupClearBtn" onclick="clearOrderLookup()" class="hidden px-3 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold text-xs shrink-0">
+                    Limpar
+                  </button>
+                </div>
+              </form>
+              <div id="adminOrderLookupResult" class="hidden"></div>
+            </div>
+
             <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h3 class="font-bold text-slate-900 text-sm">Gestão de Pedidos Enviados pelo Carrinho</h3>
@@ -2065,6 +2088,242 @@ Digite o novo valor (use ponto para centavos, ex: 380.00):`, Number(currentPrice
       }).join("");
     };
 
+
+    // --- CONSULTA DE PEDIDO POR EXTENSO (ADMIN) ---
+    function numeroInteiroPorExtenso(n) {
+      n = Math.floor(Math.abs(Number(n) || 0));
+      if (n === 0) return "zero";
+      const unidades = ["", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove",
+        "dez", "onze", "doze", "treze", "quatorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove"];
+      const dezenas = ["", "", "vinte", "trinta", "quarenta", "cinquenta", "sessenta", "setenta", "oitenta", "noventa"];
+      const centenas = ["", "cento", "duzentos", "trezentos", "quatrocentos", "quinhentos", "seiscentos", "setecentos", "oitocentos", "novecentos"];
+
+      function ate999(num) {
+        if (num === 0) return "";
+        if (num === 100) return "cem";
+        const c = Math.floor(num / 100);
+        const resto = num % 100;
+        const partes = [];
+        if (c > 0) partes.push(centenas[c]);
+        if (resto > 0) {
+          if (resto < 20) partes.push(unidades[resto]);
+          else {
+            const d = Math.floor(resto / 10);
+            const u = resto % 10;
+            partes.push(u > 0 ? `${dezenas[d]} e ${unidades[u]}` : dezenas[d]);
+          }
+        }
+        return partes.join(" e ");
+      }
+
+      const milhoes = Math.floor(n / 1000000);
+      const milhares = Math.floor((n % 1000000) / 1000);
+      const resto = n % 1000;
+      const blocos = [];
+
+      if (milhoes > 0) {
+        blocos.push(milhoes === 1 ? "um milhão" : `${ate999(milhoes)} milhões`);
+      }
+      if (milhares > 0) {
+        blocos.push(milhares === 1 ? "mil" : `${ate999(milhares)} mil`);
+      }
+      if (resto > 0) {
+        blocos.push(ate999(resto));
+      }
+
+      if (blocos.length === 1) return blocos[0];
+      const ultimo = blocos.pop();
+      return `${blocos.join(", ")} e ${ultimo}`;
+    }
+
+    function valorMonetarioPorExtenso(valor) {
+      const totalCentavos = Math.round((Number(valor) || 0) * 100);
+      const reais = Math.floor(totalCentavos / 100);
+      const centavos = totalCentavos % 100;
+      const partes = [];
+
+      if (reais > 0) {
+        partes.push(`${numeroInteiroPorExtenso(reais)} ${reais === 1 ? "real" : "reais"}`);
+      }
+      if (centavos > 0) {
+        partes.push(`${numeroInteiroPorExtenso(centavos)} ${centavos === 1 ? "centavo" : "centavos"}`);
+      }
+      if (partes.length === 0) return "zero reais";
+      return partes.join(" e ");
+    }
+
+    function statusPedidoPorExtenso(status) {
+      if (status === "PAID") return "Pago e Confirmado";
+      if (status === "CANCELLED") return "Cancelado (peças devolvidas ao estoque)";
+      if (status === "EXPIRED_RETURNED") return "Expirado após 1 hora (peças devolvidas ao estoque)";
+      return "Aguardando Pagamento e Confirmação via WhatsApp";
+    }
+
+    function gerarTextoPedidoPorExtenso(o) {
+      const dataStr = o.createdAtMs
+        ? new Date(o.createdAtMs).toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" }) +
+          " às " + new Date(o.createdAtMs).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
+        : "data não registrada";
+
+      const totalPecas = Number(o.totalPieces || (o.items || []).reduce((acc, i) => acc + Number(i.qty || 0), 0));
+      const itensExtenso = (o.items || []).map((it, idx) => {
+        const q = Number(it.qty || 0);
+        const qExt = numeroInteiroPorExtenso(q);
+        const unitExt = valorMonetarioPorExtenso(it.unitPrice);
+        const subExt = valorMonetarioPorExtenso(it.subtotal);
+        return `${idx + 1}. ${q} (${qExt}) ${q === 1 ? "unidade" : "unidades"} de ${it.productName}, ao valor unitário de ${formatBRL(it.unitPrice)} (${unitExt}), totalizando ${formatBRL(it.subtotal)} (${subExt}).`;
+      }).join("\n");
+
+      const linhas = [
+        `COMPROVANTE / DETALHAMENTO POR EXTENSO — PEDIDO #${o.orderCode}`,
+        `Status Atual: ${statusPedidoPorExtenso(o.status)}`,
+        `Data e Hora do Registro: ${dataStr}`,
+        `Cliente: ${o.clientName || "Não informado"} | E-mail: ${o.clientEmail || "Não informado"} | WhatsApp: ${o.clientWhatsapp || "Não informado"}`,
+        ``,
+        `ITENS DO PEDIDO:`,
+        itensExtenso || "Nenhum item registrado.",
+        ``,
+        `Quantidade Total de Peças: ${totalPecas} (${numeroInteiroPorExtenso(totalPecas)}) ${totalPecas === 1 ? "unidade" : "unidades"}.`,
+        `Valor Total do Pedido: ${formatBRL(o.totalAmount)} (${valorMonetarioPorExtenso(o.totalAmount)}).`,
+        o.note ? `Observações / CEP do Cliente: ${o.note}` : null,
+        o.trackingInfo ? `Informações de Rastreio / Envio: ${o.trackingInfo}` : null
+      ].filter(Boolean);
+
+      return linhas.join("\n");
+    }
+
+    window.copyOrderExtendedText = async function (orderId) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order) return;
+      const text = gerarTextoPedidoPorExtenso(order);
+      try {
+        await navigator.clipboard.writeText(text);
+        alert(`Detalhamento por extenso do pedido #${order.orderCode} copiado para a área de transferência!`);
+      } catch (e) {
+        prompt("Copie o texto do pedido por extenso abaixo:", text);
+      }
+    };
+
+    window.clearOrderLookup = function () {
+      const input = document.getElementById("adminLookupOrderInput");
+      const res = document.getElementById("adminOrderLookupResult");
+      const clearBtn = document.getElementById("adminLookupClearBtn");
+      if (input) input.value = "";
+      if (res) {
+        res.innerHTML = "";
+        res.classList.add("hidden");
+      }
+      if (clearBtn) clearBtn.classList.add("hidden");
+    };
+
+    window.inspectOrderByCode = function (code) {
+      const input = document.getElementById("adminLookupOrderInput");
+      if (input) input.value = code;
+      renderOrderLookupResult(code);
+      const container = document.getElementById("adminOrderLookupResult");
+      if (container) container.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+
+    window.lookupOrderByNumber = function (e) {
+      if (e) e.preventDefault();
+      const raw = (document.getElementById("adminLookupOrderInput")?.value || "").trim();
+      if (!raw) {
+        alert("Digite o número do pedido para consultar.");
+        return;
+      }
+      renderOrderLookupResult(raw);
+    };
+
+    function renderOrderLookupResult(rawQuery) {
+      const resEl = document.getElementById("adminOrderLookupResult");
+      const clearBtn = document.getElementById("adminLookupClearBtn");
+      if (!resEl) return;
+
+      const normalized = rawQuery.replace(/^#/, "").trim().toUpperCase();
+      const digitsOnly = normalized.replace(/\D/g, "");
+
+      const found = orders.find(o => {
+        const code = (o.orderCode || "").toUpperCase();
+        const codeDigits = code.replace(/\D/g, "");
+        return code === normalized ||
+               code === `LBP-${normalized}` ||
+               (digitsOnly && codeDigits === digitsOnly);
+      });
+
+      resEl.classList.remove("hidden");
+      if (clearBtn) clearBtn.classList.remove("hidden");
+
+      if (!found) {
+        resEl.innerHTML = `
+          <div class="bg-red-50 border border-red-300 text-red-900 rounded-xl p-3.5 text-xs">
+            ❌ Nenhum pedido encontrado com o número <strong>"${rawQuery}"</strong>. Verifique o código (ex: <code>LBP-123456</code>) e tente novamente.
+          </div>
+        `;
+        return;
+      }
+
+      const textoPorExtenso = gerarTextoPedidoPorExtenso(found);
+      const totalPecas = Number(found.totalPieces || (found.items || []).reduce((acc, i) => acc + Number(i.qty || 0), 0));
+
+      resEl.innerHTML = `
+        <div class="bg-white border-2 border-emerald-500 rounded-xl p-4 sm:p-5 shadow-md space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sky-200 pb-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono font-extrabold text-xs px-2.5 py-1 rounded bg-sky-900 text-white">Pedido #${found.orderCode}</span>
+              <span class="text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                ${statusPedidoPorExtenso(found.status)}
+              </span>
+            </div>
+            <button type="button" onclick="copyOrderExtendedText('${found.id}')"
+              class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm">
+              📋 Copiar Pedido por Extenso
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs bg-sky-50/70 p-3 rounded-lg border border-sky-200">
+            <div><span class="text-slate-500">Cliente:</span> <strong class="text-slate-900">${found.clientName || "-"}</strong></div>
+            <div><span class="text-slate-500">WhatsApp:</span> <strong class="text-slate-900">${found.clientWhatsapp || "-"}</strong></div>
+            <div><span class="text-slate-500">E-mail:</span> <strong class="text-slate-900">${found.clientEmail || "-"}</strong></div>
+          </div>
+
+          <div class="space-y-1.5 text-xs">
+            <p class="font-bold text-slate-800 uppercase tracking-wider text-[11px]">Descrição dos Itens por Extenso:</p>
+            <ul class="space-y-1.5">
+              ${(found.items || []).map((it, idx) => {
+                const q = Number(it.qty || 0);
+                return `
+                  <li class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 leading-relaxed text-slate-800">
+                    <strong>${idx + 1}.</strong> <strong>${q} (${numeroInteiroPorExtenso(q)})</strong> ${q === 1 ? "unidade" : "unidades"} de
+                    <strong class="text-sky-900">${it.productName}</strong>, ao valor unitário de
+                    <strong>${formatBRL(it.unitPrice)}</strong> (<em>${valorMonetarioPorExtenso(it.unitPrice)}</em>),
+                    subtotalizando <strong>${formatBRL(it.subtotal)}</strong> (<em>${valorMonetarioPorExtenso(it.subtotal)}</em>).
+                  </li>
+                `;
+              }).join("")}
+            </ul>
+          </div>
+
+          <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3 text-xs space-y-1 text-slate-900">
+            <p>
+              <strong>Quantidade Total:</strong> ${totalPecas} (<em>${numeroInteiroPorExtenso(totalPecas)}</em>) ${totalPecas === 1 ? "peça" : "peças"}.
+            </p>
+            <p>
+              <strong>Valor Total por Extenso:</strong> <span class="text-emerald-800 font-extrabold">${formatBRL(found.totalAmount)}</span>
+              (<em>${valorMonetarioPorExtenso(found.totalAmount)}</em>).
+            </p>
+            <p><strong>Registrado em:</strong> ${formatDateTime(found.createdAtMs)}</p>
+            ${found.note ? `<p><strong>Observação / CEP:</strong> ${found.note}</p>` : ""}
+            ${found.trackingInfo ? `<p><strong>Rastreio / Envio:</strong> ${found.trackingInfo}</p>` : ""}
+          </div>
+
+          <details class="text-xs">
+            <summary class="cursor-pointer font-semibold text-sky-800 hover:underline">Ver texto corrido completo (pronto para envio/recibo)</summary>
+            <pre class="mt-2 whitespace-pre-wrap bg-slate-900 text-slate-100 p-3 rounded-lg font-mono text-[11px] leading-relaxed">${textoPorExtenso}</pre>
+          </details>
+        </div>
+      `;
+    }
+
     // --- GESTÃO DE PEDIDOS (ADMIN) ---
     window.setOrderStatus = async function (orderId, newStatus) {
       const order = orders.find(o => o.id === orderId);
@@ -2210,6 +2469,10 @@ Digite o novo valor (use ponto para centavos, ex: 380.00):`, Number(currentPrice
               </div>
 
               <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="inspectOrderByCode('${o.orderCode}')"
+                  class="px-3 py-1.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 font-bold text-xs">
+                  📄 Ver por Extenso
+                </button>
                 ${waClient ? `
                   <a href="https://wa.me/${waClient}?text=${waReplyText}" target="_blank"
                     class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs">
