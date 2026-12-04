@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LABPEPS — Importados & Pronta Entrega</title>
-  <link rel="icon" type="image/jpeg" href="logo-Betao-Imports.jpg" />
+  <link rel="icon" type="image/jpeg" href="logo-LabPeps.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -14,13 +14,13 @@
     .custom-scrollbar::-webkit-scrollbar-thumb { background: #6ee7b7; border-radius: 3px; }
   </style>
 </head>
-<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
   <!-- TELA / BANNER INICIAL DE BOAS-VINDAS E CADASTRO -->
-  <section id="welcomeGateScreen" class="flex-1 flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-zinc-950 via-neutral-900 to-zinc-950">
-    <div class="max-w-4xl w-full bg-zinc-900 border border-amber-500/40 shadow-black/60 rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+  <section id="welcomeGateScreen" class="flex-1 flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-sky-100 via-white to-emerald-50">
+    <div class="max-w-4xl w-full bg-white border border-sky-200 shadow-sky-950/15 rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
       <!-- Banner Esquerdo -->
-      <div class="lg:col-span-6 bg-gradient-to-br from-black via-zinc-900 to-amber-950/70 border-b lg:border-b-0 lg:border-r border-amber-500/30 text-white p-8 sm:p-10 flex flex-col justify-between space-y-6">
+      <div class="lg:col-span-6 bg-gradient-to-br from-sky-900 via-sky-700 to-emerald-600 text-white p-8 sm:p-10 flex flex-col justify-between space-y-6">
         <div class="space-y-4">
           <div class="flex items-center gap-3">
             <div class="w-16 h-16 rounded-full bg-white/15 border-2 border-white shadow-lg flex items-center justify-center font-extrabold text-xl tracking-tight shrink-0 overflow-hidden">
@@ -31,7 +31,7 @@
               <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-white/20 text-white">
                 CIÊNCIA • PUREZA • RESULTADOS
               </span>
-              <h1 class="text-xl font-extrabold tracking-tight mt-1 text-amber-400">LABPEPS</h1>
+              <h1 class="text-xl font-extrabold tracking-tight mt-1 text-white">LABPEPS</h1>
             </div>
           </div>
 
@@ -67,54 +67,54 @@
       </div>
 
       <!-- Formulário Direito -->
-      <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-center bg-zinc-950 text-zinc-100">
-        <div class="flex gap-4 border-b border-zinc-800 pb-3">
-          <button type="button" id="gateTabRegister" onclick="switchGateAuthMode('register')" class="text-sm font-bold text-amber-400 border-b-2 border-amber-400 pb-1">
+      <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-center bg-white text-slate-800">
+        <div class="flex gap-4 border-b border-sky-200 pb-3">
+          <button type="button" id="gateTabRegister" onclick="switchGateAuthMode('register')" class="text-sm font-bold text-sky-800 border-b-2 border-emerald-600 pb-1">
             Criar Cadastro
           </button>
-          <button type="button" id="gateTabLogin" onclick="switchGateAuthMode('login')" class="text-sm font-bold text-zinc-400 hover:text-zinc-200 pb-1">
+          <button type="button" id="gateTabLogin" onclick="switchGateAuthMode('login')" class="text-sm font-bold text-slate-400 hover:text-slate-700 pb-1">
             Já tenho conta
           </button>
         </div>
 
         <form id="gateRegisterForm" onsubmit="handleGateRegister(event)" class="mt-5 space-y-3">
           <div>
-            <label class="block text-xs font-semibold text-zinc-300 mb-1">Nome Completo *</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Nome Completo *</label>
             <input id="gateRegName" type="text" required placeholder="Digite seu nome completo"
-              class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-400 text-white placeholder-zinc-500 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 placeholder-slate-400 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-zinc-300 mb-1">E-mail *</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail *</label>
             <input id="gateRegEmail" type="email" required placeholder="seuemail@exemplo.com"
-              class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-400 text-white placeholder-zinc-500 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 placeholder-slate-400 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-zinc-300 mb-1">Telefone / WhatsApp (com DDD) *</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Telefone / WhatsApp (com DDD) *</label>
             <input id="gateRegPhone" type="tel" required placeholder="Ex: 11999998888"
-              class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-400 text-white placeholder-zinc-500 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 placeholder-slate-400 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-zinc-300 mb-1">Crie uma Senha *</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Crie uma Senha *</label>
             <input id="gateRegPassword" type="password" required minlength="4" placeholder="Mínimo 4 caracteres"
-              class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-400 text-white placeholder-zinc-500 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 placeholder-slate-400 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
-          <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold text-sm transition shadow-md">
+          <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-md">
             Cadastrar e Acessar Catálogo &rarr;
           </button>
         </form>
 
         <form id="gateLoginForm" onsubmit="handleGateLogin(event)" class="hidden mt-5 space-y-3.5">
           <div>
-            <label class="block text-xs font-semibold text-zinc-300 mb-1">E-mail cadastrado *</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail cadastrado *</label>
             <input id="gateLoginEmail" type="email" required placeholder="seuemail@exemplo.com"
-              class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-400 text-white placeholder-zinc-500 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 placeholder-slate-400 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-zinc-300 mb-1">Senha *</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Senha *</label>
             <input id="gateLoginPassword" type="password" required placeholder="Sua senha"
-              class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-400 text-white placeholder-zinc-500 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 placeholder-slate-400 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
-          <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold text-sm transition shadow-md">
+          <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-md">
             Entrar e Acessar Catálogo &rarr;
           </button>
           <p class="text-center text-xs text-slate-500 pt-1">
@@ -124,8 +124,8 @@
       </div>
     </div>
 
-    <footer class="mt-6 text-center text-xs text-zinc-400">
-      Desenvolvido pela <strong class="text-amber-400 font-bold">Tonelada Tecnologia</strong> — <span class="italic">uma tecnologia de peso</span>.
+    <footer class="mt-6 text-center text-xs text-slate-500">
+      Desenvolvido pela <strong class="text-sky-900 font-bold">Tonelada Tecnologia</strong> — <span class="italic">uma tecnologia de peso</span>.
     </footer>
   </section>
 
@@ -153,7 +153,7 @@
         </div>
 
         <div class="flex items-center gap-1.5 sm:gap-2">
-          <span id="adminBypassBadge" class="hidden px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 border border-amber-300 text-[11px] font-bold">
+          <span id="adminBypassBadge" class="hidden px-2.5 py-1 rounded-lg bg-sky-100 text-sky-900 border border-sky-300 text-[11px] font-bold">
             Modo Admin
           </span>
 
@@ -223,28 +223,28 @@
     </div>
 
     <!-- Hero / Como Funciona -->
-    <section class="bg-gradient-to-b from-zinc-900 via-zinc-950 to-zinc-950 border-b border-amber-500/25 py-6">
+    <section class="bg-gradient-to-b from-sky-100/70 via-emerald-50/40 to-slate-50 border-b border-sky-200/80 py-6">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="bg-zinc-950 text-white border border-amber-500/35 shadow-sm rounded-xl p-4 flex items-start gap-3">
-            <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-400/40 font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
+          <div class="bg-white text-slate-800 border border-sky-200/80 shadow-sm rounded-xl p-4 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-900 border border-sky-200 font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
             <div>
-              <h3 class="font-semibold text-sm text-amber-400">Escolha seus Produtos</h3>
-              <p class="text-xs text-zinc-300 mt-0.5">Navegue pelo catálogo em ordem alfabética (A–Z), veja as fotos, confira o estoque e adicione ao carrinho.</p>
+              <h3 class="font-semibold text-sm text-sky-900">Escolha seus Produtos</h3>
+              <p class="text-xs text-slate-600 mt-0.5">Navegue pelo catálogo em ordem alfabética (A–Z), veja as fotos, confira o estoque e adicione ao carrinho.</p>
             </div>
           </div>
-          <div class="bg-zinc-950 text-white border border-amber-500/35 shadow-sm rounded-xl p-4 flex items-start gap-3">
-            <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-400/40 font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
+          <div class="bg-white text-slate-800 border border-sky-200/80 shadow-sm rounded-xl p-4 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-900 border border-sky-200 font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
             <div>
-              <h3 class="font-semibold text-sm text-amber-400">Cartão (Custo da Operadora)</h3>
-              <p class="text-xs text-zinc-300 mt-0.5">Aceitamos <strong class="text-white">cartão com repasse do custo da operadora</strong> (ou demais formas combinadas no fechamento).</p>
+              <h3 class="font-semibold text-sm text-sky-900">Cartão (Custo da Operadora)</h3>
+              <p class="text-xs text-slate-600 mt-0.5">Aceitamos <strong class="text-slate-900">cartão com repasse do custo da operadora</strong> (ou demais formas combinadas no fechamento).</p>
             </div>
           </div>
-          <div class="bg-zinc-950 text-white border border-amber-500/35 shadow-sm rounded-xl p-4 flex items-start gap-3">
-            <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-400/40 font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
+          <div class="bg-white text-slate-800 border border-sky-200/80 shadow-sm rounded-xl p-4 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-900 border border-sky-200 font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
             <div>
-              <h3 class="font-semibold text-sm text-amber-400">Envio a Combinar no Fechamento</h3>
-              <p class="text-xs text-zinc-300 mt-0.5">O <strong class="text-white">envio é a combinar</strong> ao fechar a compra no WhatsApp com a <strong>LABPEPS</strong>.</p>
+              <h3 class="font-semibold text-sm text-sky-900">Envio a Combinar no Fechamento</h3>
+              <p class="text-xs text-slate-600 mt-0.5">O <strong class="text-slate-900">envio é a combinar</strong> ao fechar a compra no WhatsApp com a <strong>LABPEPS</strong>.</p>
             </div>
           </div>
         </div>
@@ -271,16 +271,16 @@
 
     <!-- Aviso para Administradores a cada nova compra -->
     <div id="adminNewPurchaseAlert" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5">
-      <div class="bg-amber-500 text-zinc-950 border border-amber-300 rounded-2xl p-4 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="bg-gradient-to-r from-sky-900 to-emerald-700 text-white border border-emerald-400 rounded-2xl p-4 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="text-xs sm:text-sm">
           <strong class="font-extrabold">🔔 NOVA COMPRA REGISTRADA!</strong>
           <span id="adminNewPurchaseText" class="ml-1 font-semibold"></span>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button type="button" onclick="openAdminModal(); switchAdminTab('orders');" class="px-3.5 py-1.5 rounded-lg bg-zinc-950 text-amber-400 font-bold text-xs">
+          <button type="button" onclick="openAdminModal(); switchAdminTab('orders');" class="px-3.5 py-1.5 rounded-lg bg-zinc-950 text-sky-900 font-bold text-xs">
             Ver Pedido no Admin &rarr;
           </button>
-          <button type="button" onclick="dismissNewPurchaseAlert()" class="px-2.5 py-1.5 rounded-lg bg-black/15 text-zinc-950 font-bold text-xs">
+          <button type="button" onclick="dismissNewPurchaseAlert()" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold text-xs">
             Fechar
           </button>
         </div>
@@ -304,19 +304,19 @@
 
     <!-- Espaço Institucional LABPEPS -->
     <section id="institutionalLabpepsSection" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-8">
-      <div class="bg-zinc-900 border border-amber-500/35 rounded-2xl p-5 sm:p-6 text-zinc-100 shadow-lg">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-800">
+      <div class="bg-white border border-sky-200 rounded-2xl p-5 sm:p-6 text-slate-800 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-sky-200">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-400/40">
+            <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 border border-sky-200">
               INSTITUCIONAL • APRESENTAÇÃO LABPEPS
             </span>
-            <h2 class="text-lg sm:text-xl font-extrabold text-white mt-1.5">Apresentação Institucional — LABPEPS</h2>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">Apresentação Institucional — LABPEPS</h2>
           </div>
-          <button type="button" id="btnEditInstitutional" onclick="editInstitutionalLabpeps()" class="hidden px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs">
+          <button type="button" id="btnEditInstitutional" onclick="editInstitutionalLabpeps()" class="hidden px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm">
             ✏️ Editar Apresentação LABPEPS
           </button>
         </div>
-        <div id="institutionalLabpepsContent" class="mt-3 text-xs sm:text-sm text-zinc-300 leading-relaxed whitespace-pre-line">
+        <div id="institutionalLabpepsContent" class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line">
           A LABPEPS atua com rigor técnico, rastreabilidade e compromisso com a qualidade, reunindo padrões de controle analítico e transparência em cada lote disponibilizado.
         </div>
       </div>
@@ -324,21 +324,21 @@
 
     <!-- Espaço à Parte para Documentos (COA) -->
     <section id="coaDocumentsSection" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-14">
-      <div class="bg-zinc-900 border border-amber-500/35 rounded-2xl p-5 sm:p-6 text-zinc-100 shadow-lg space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-zinc-800">
+      <div class="bg-white border border-sky-200 rounded-2xl p-5 sm:p-6 text-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-sky-200">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-400/40">
+            <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 border border-sky-200">
               DOCUMENTAÇÃO TÉCNICA • COA
             </span>
-            <h2 class="text-lg sm:text-xl font-extrabold text-white mt-1.5">Certificados de Análise (COA) & Documentos</h2>
-            <p class="text-xs text-zinc-400 mt-0.5">Área dedicada à consulta e anexação de documentos COA por produto ou lote.</p>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">Certificados de Análise (COA) & Documentos</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Área dedicada à consulta e anexação de documentos COA por produto ou lote.</p>
           </div>
-          <button type="button" id="btnAddCoaDoc" onclick="addCoaDocument()" class="hidden px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold text-xs">
+          <button type="button" id="btnAddCoaDoc" onclick="addCoaDocument()" class="hidden px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
             + Adicionar Documento COA
           </button>
         </div>
         <div id="coaDocumentsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
-          <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-zinc-400">
+          <div class="bg-sky-50/60 border border-sky-200/80 rounded-xl p-4 text-slate-500">
             Nenhum documento COA anexado até o momento. Administradores podem adicionar COAs aqui.
           </div>
         </div>
@@ -346,18 +346,18 @@
     </section>
 
     <!-- Rodapé Oficial Tonelada Tecnologia -->
-    <footer class="bg-zinc-950 border-t border-amber-500/25 text-zinc-400 py-5 px-4 text-center text-xs mt-auto">
+    <footer class="bg-white border-t border-sky-200/80 text-slate-500 py-5 px-4 text-center text-xs mt-auto">
       <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
         <span>© LABPEPS — Todos os direitos reservados</span>
         <span>
-          Desenvolvido pela <strong class="text-amber-400 font-bold">Tonelada Tecnologia</strong> — <span class="italic">uma tecnologia de peso</span>.
+          Desenvolvido pela <strong class="text-sky-900 font-bold">Tonelada Tecnologia</strong> — <span class="italic">uma tecnologia de peso</span>.
         </span>
       </div>
     </footer>
 
     <!-- BARRA FLUTUANTE DO CARRINHO -->
     <div id="floatingCartBar" class="hidden fixed bottom-4 inset-x-4 z-40 max-w-3xl mx-auto">
-      <div class="bg-slate-900 text-white rounded-2xl p-3.5 sm:px-5 shadow-2xl border border-emerald-400/50 flex flex-wrap items-center justify-between gap-3">
+      <div class="bg-sky-950 text-white rounded-2xl p-3.5 sm:px-5 shadow-2xl border border-emerald-400/50 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-base shrink-0">
             🛒
@@ -554,7 +554,7 @@
                 <div class="sm:col-span-5">
                   <label class="block text-[11px] font-semibold text-slate-700 mb-1">📷 Foto do Produto (Arquivo do celular/PC)</label>
                   <input id="prodImageFile" type="file" accept="image/*" onchange="handleNewProductImageFile(event)"
-                    class="w-full bg-sky-50/60 border border-sky-200 text-slate-700 rounded-lg px-2.5 py-1.5 text-xs file:mr-2.5 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-amber-500 file:text-zinc-950 hover:file:bg-amber-400 cursor-pointer" />
+                    class="w-full bg-sky-50/60 border border-sky-200 text-slate-700 rounded-lg px-2.5 py-1.5 text-xs file:mr-2.5 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-sky-900 file:text-white hover:file:bg-sky-800 cursor-pointer" />
                 </div>
                 <div class="sm:col-span-4">
                   <label class="block text-[11px] font-semibold text-slate-700 mb-1">Ou Link / URL da Foto (opcional)</label>
@@ -636,17 +636,17 @@
                     Este número receberá automaticamente a lista completa dos produtos escolhidos pelo cliente ao clicar em <strong>"Finalizar Pedido no WhatsApp"</strong>.
                   </p>
                 </div>
-                <span id="wppStatusBadge" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300">Verificando...</span>
+                <span id="wppStatusBadge" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-900 border border-sky-300">Verificando...</span>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-semibold text-zinc-300 mb-1">WhatsApp da LABPEPS (com DDD) *</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp da LABPEPS (com DDD) *</label>
                   <input id="settingStoreWhatsapp" type="text" placeholder="Ex: 5511999998888"
                     class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs font-mono outline-none" />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-zinc-300 mb-1">Status de Vendas da Loja *</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Status de Vendas da Loja *</label>
                   <select id="settingStoreOpen" class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs font-semibold">
                     <option value="OPEN">● Loja ABERTA (Recebendo Pedidos)</option>
                     <option value="CLOSED">● Loja PAUSADA (Somente Consulta)</option>
@@ -752,8 +752,8 @@
     const tabLogin = document.getElementById("gateTabLogin");
     if (regForm) regForm.classList.toggle("hidden", !isRegister);
     if (loginForm) loginForm.classList.toggle("hidden", isRegister);
-    const activeCls = "text-sm font-bold text-amber-400 border-b-2 border-amber-400 pb-1";
-    const inactiveCls = "text-sm font-bold text-zinc-400 hover:text-zinc-200 pb-1";
+    const activeCls = "text-sm font-bold text-sky-800 border-b-2 border-emerald-600 pb-1";
+    const inactiveCls = "text-sm font-bold text-slate-400 hover:text-slate-700 pb-1";
     if (tabReg) tabReg.className = isRegister ? activeCls : inactiveCls;
     if (tabLogin) tabLogin.className = !isRegister ? activeCls : inactiveCls;
   };
@@ -867,8 +867,8 @@
       document.getElementById("gateRegisterForm").classList.toggle("hidden", !isRegister);
       document.getElementById("gateLoginForm").classList.toggle("hidden", isRegister);
 
-      const activeCls = "text-sm font-bold text-amber-400 border-b-2 border-amber-400 pb-1";
-      const inactiveCls = "text-sm font-bold text-zinc-400 hover:text-zinc-200 pb-1";
+      const activeCls = "text-sm font-bold text-sky-800 border-b-2 border-emerald-600 pb-1";
+      const inactiveCls = "text-sm font-bold text-slate-400 hover:text-slate-700 pb-1";
 
       document.getElementById("gateTabRegister").className = isRegister ? activeCls : inactiveCls;
       document.getElementById("gateTabLogin").className = !isRegister ? activeCls : inactiveCls;
@@ -1213,24 +1213,24 @@
             class="w-full bg-white border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
         </div>
 
-        <div class="bg-zinc-950 text-zinc-100 border border-amber-500/40 shadow-sm rounded-2xl p-4 space-y-2 text-xs sm:text-sm">
-          <div class="flex justify-between text-zinc-300">
+        <div class="bg-white text-slate-800 border border-amber-500/40 shadow-sm rounded-2xl p-4 space-y-2 text-xs sm:text-sm">
+          <div class="flex justify-between text-sky-100">
             <span>Quantidade total de peças:</span>
-            <strong class="text-white">${summary.totalPieces} unidade(s)</strong>
+            <strong class="text-slate-900">${summary.totalPieces} unidade(s)</strong>
           </div>
-          <div class="flex justify-between text-zinc-300">
+          <div class="flex justify-between text-sky-100">
             <span>Pagamento no Cartão:</span>
-            <strong class="text-amber-400">Sujeito ao custo da operadora</strong>
+            <strong class="text-emerald-300">Sujeito ao custo da operadora</strong>
           </div>
-          <div class="flex justify-between text-zinc-300">
+          <div class="flex justify-between text-sky-100">
             <span>Frete / Envio:</span>
-            <strong class="text-amber-400">A combinar ao fechar a compra</strong>
+            <strong class="text-emerald-300">A combinar ao fechar a compra</strong>
           </div>
-          <div class="flex justify-between border-t border-zinc-800 pt-2 items-center">
+          <div class="flex justify-between border-t border-sky-200 pt-2 items-center">
             <span class="font-bold text-white">SUBTOTAL DOS PRODUTOS:</span>
-            <span class="text-lg sm:text-xl font-extrabold text-amber-400">${formatBRL(summary.totalAmount)}</span>
+            <span class="text-lg sm:text-xl font-extrabold text-emerald-300">${formatBRL(summary.totalAmount)}</span>
           </div>
-          <p class="text-[11px] text-zinc-400 pt-0.5 leading-relaxed">
+          <p class="text-[11px] text-slate-500 pt-0.5 leading-relaxed">
             * Aceitamos <strong>cartão com o custo da operadora</strong> e o <strong>envio é a combinar ao fechar a compra</strong>. Ao clicar abaixo, seu pedido é registrado, o estoque é reservado e a lista vai direto para o WhatsApp da <strong>LABPEPS</strong>.
           </p>
         </div>
@@ -1429,7 +1429,7 @@ Aguardo as instruções para combinar o envio e o pagamento!`;
                     0 peças
                   </span>
                 ` : isLowStock ? `
-                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 border border-amber-300">
+                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-sky-100 text-sky-900 border border-sky-300">
                     🔥 Últimas unidades!
                   </span>
                   <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-900 border border-amber-200">
@@ -1534,7 +1534,7 @@ Aguardo as instruções para combinar o envio e o pagamento!`;
           ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-[11px]">✅ Pago / Confirmado</span>`
           : o.status === "CANCELLED"
           ? `<span class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 border border-red-200 font-bold text-[11px]">✕ Cancelado</span>`
-          : `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 font-bold text-[11px]">📲 Enviado p/ WhatsApp (Aguardando)</span>`;
+          : `<span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 border border-sky-300 font-bold text-[11px]">📲 Enviado p/ WhatsApp (Aguardando)</span>`;
 
         const itemsList = (o.items || []).map(it =>
           `<li class="flex justify-between text-xs py-1 border-b border-sky-100 last:border-0">
@@ -2001,7 +2001,7 @@ Digite o novo valor (use ponto para centavos, ex: 380.00):`, Number(currentPrice
             <td class="p-3">${stockBadge}</td>
             <td class="p-3 text-right space-x-1.5 whitespace-nowrap">
               <button type="button" onclick="triggerEditProductImage('${p.id}', '${p.name.replace(/'/g, "")}')"
-                class="px-2.5 py-1 rounded bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-[11px] font-bold">
+                class="px-2.5 py-1 rounded bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 text-[11px] font-bold">
                 📷 Foto
               </button>
               <button type="button" onclick="editProductStock('${p.id}', '${p.name.replace(/'/g, "")}', ${stock})"
@@ -2135,7 +2135,7 @@ Digite o novo valor (use ponto para centavos, ex: 380.00):`, Number(currentPrice
           ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-[11px]">✅ Pago</span>`
           : o.status === "CANCELLED"
           ? `<span class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 border border-red-200 font-bold text-[11px]">✕ Cancelado</span>`
-          : `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 font-bold text-[11px]">⏳ Aguardando Pagamento</span>`;
+          : `<span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 border border-sky-300 font-bold text-[11px]">⏳ Aguardando Pagamento</span>`;
 
         return `
           <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4 space-y-3">
@@ -2415,20 +2415,20 @@ Digite o novo valor (use ponto para centavos, ex: 380.00):`, Number(currentPrice
       if (coaContainer) {
         if (docs.length === 0) {
           coaContainer.innerHTML = `
-            <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-zinc-400">
+            <div class="bg-sky-50/60 border border-sky-200/80 rounded-xl p-4 text-slate-500">
               Nenhum documento COA anexado até o momento. Administradores podem adicionar COAs aqui.
             </div>
           `;
         } else {
           coaContainer.innerHTML = docs.map((d, idx) => `
-            <div class="bg-zinc-950 border border-amber-500/30 rounded-xl p-4 flex flex-col justify-between gap-2">
+            <div class="bg-sky-50/60 border border-sky-200 rounded-xl p-4 flex flex-col justify-between gap-2">
               <div>
-                <span class="text-[10px] font-bold uppercase text-amber-400">COA • Lote/Ref: ${d.lot || "Geral"}</span>
-                <h3 class="font-bold text-white text-sm mt-0.5">${d.title}</h3>
+                <span class="text-[10px] font-bold uppercase text-sky-800">COA • Lote/Ref: ${d.lot || "Geral"}</span>
+                <h3 class="font-bold text-slate-900 text-sm mt-0.5">${d.title}</h3>
               </div>
-              <div class="flex items-center justify-between pt-2 border-t border-zinc-800">
-                ${d.url ? `<a href="${d.url}" target="_blank" class="text-amber-400 hover:underline font-semibold">Abrir Documento COA &rarr;</a>` : `<span class="text-zinc-500">Documento sem link</span>`}
-                ${currentAdmin ? `<button type="button" onclick="removeCoaDocument(${idx})" class="text-red-400 hover:text-red-300 text-[11px] font-semibold">Excluir</button>` : ''}
+              <div class="flex items-center justify-between pt-2 border-t border-sky-200">
+                ${d.url ? `<a href="${d.url}" target="_blank" class="text-emerald-700 hover:underline font-semibold">Abrir Documento COA &rarr;</a>` : `<span class="text-zinc-500">Documento sem link</span>`}
+                ${currentAdmin ? `<button type="button" onclick="removeCoaDocument(${idx})" class="text-red-600 hover:text-red-700 text-[11px] font-semibold">Excluir</button>` : ''}
               </div>
             </div>
           `).join("");
@@ -2483,7 +2483,7 @@ Digite o novo valor (use ponto para centavos, ex: 380.00):`, Number(currentPrice
           wppBadge.className = "text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200";
           wppBadge.textContent = "WhatsApp Ativo ✓";
         } else {
-          wppBadge.className = "text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300";
+          wppBadge.className = "text-[10px] font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-900 border border-sky-300";
           wppBadge.textContent = "Não configurado";
         }
       }
