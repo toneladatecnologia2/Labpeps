@@ -12,6 +12,22 @@
     .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
     .custom-scrollbar::-webkit-scrollbar-track { background: #f0fdf4; }
     .custom-scrollbar::-webkit-scrollbar-thumb { background: #6ee7b7; border-radius: 3px; }
+    @media print {
+      body * { visibility: hidden !important; }
+      #printableDailyReportArea, #printableDailyReportArea * { visibility: visible !important; }
+      #printableDailyReportArea {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 20px !important;
+        z-index: 99999 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .no-print { display: none !important; }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
@@ -452,6 +468,9 @@
           <button type="button" onclick="switchAdminTab('orders')" id="tab-orders" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 bg-white text-slate-600 hover:bg-emerald-50 transition">
             📦 Pedidos & Faturamento (<span id="adminOrdersBadgeCount">0</span>)
           </button>
+          <button type="button" onclick="switchAdminTab('daily_report')" id="tab-daily_report" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 bg-white text-slate-600 hover:bg-emerald-50 transition">
+            🖨️ Relatório Diário (Impressão)
+          </button>
           <button type="button" onclick="switchAdminTab('products')" id="tab-products" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 bg-white text-slate-600 hover:bg-emerald-50 transition">
             Cadastrar & Estoque (1 a 1)
           </button>
@@ -487,6 +506,33 @@
               </button>
             </div>
             <div id="adminLowStockList" class="space-y-3"></div>
+          </div>
+
+          <!-- ABA RELATÓRIO DIÁRIO DE VENDAS FECHADAS (PARA IMPRESSÃO) -->
+          <div id="view-daily_report" class="hidden space-y-5">
+            <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+              <div>
+                <h3 class="font-bold text-slate-900 text-sm">🖨️ Relatório Diário de Vendas Fechadas — LABPEPS</h3>
+                <p class="text-xs text-slate-500">Selecione a data desejada para visualizar o fechamento do dia e imprimir em folha A4.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="dailyReportDateInput" type="date" onchange="renderDailySalesReport()"
+                  class="bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs font-semibold outline-none" />
+                <select id="dailyReportStatusFilter" onchange="renderDailySalesReport()"
+                  class="bg-sky-50/60 border border-sky-200 text-slate-900 rounded-lg px-3 py-2 text-xs font-semibold outline-none">
+                  <option value="PAID_ONLY">Somente Vendas Pagas / Fechadas</option>
+                  <option value="ALL_ACTIVE">Pagas + Enviadas ao WPP (Ativas)</option>
+                </select>
+                <button type="button" onclick="printDailySalesReport()"
+                  class="px-4 py-2 rounded-lg bg-sky-900 hover:bg-sky-800 text-white font-bold text-xs shadow-sm flex items-center gap-1.5">
+                  🖨️ Imprimir Relatório
+                </button>
+              </div>
+            </div>
+
+            <div id="printableDailyReportArea" class="bg-white border border-sky-200 rounded-2xl p-6 shadow-sm space-y-5">
+              <!-- Conteúdo preenchido dinamicamente -->
+            </div>
           </div>
 
           <!-- ABA PEDIDOS RECEBIDOS & FATURAMENTO -->
@@ -1423,7 +1469,10 @@ Aguardo as instruções para combinar o envio e o pagamento!`;
         closeCartModal();
         renderCatalog();
 
-        window.open(waUrl, "_blank");
+        const opened = window.open(waUrl, "_blank");
+        if (!opened) {
+          window.location.href = waUrl;
+        }
       } catch (err) {
         alert("Erro ao finalizar pedido: " + err.message);
       } finally {
@@ -1604,7 +1653,15 @@ Aguardo as instruções para combinar o envio e o pagamento!`;
           </li>`
         ).join("");
 
-        const resendMsg = encodeURIComponent(`Olá ${BRAND_NAME}! Gostaria de acompanhar meu pedido *#${o.orderCode}* no valor de *${formatBRL(o.totalAmount)}*.`);
+        const resendItemsLines = (o.items || [])
+          .map(it => `• ${it.qty}x *${it.productName}* — ${formatBRL(it.unitPrice)} un. = *${formatBRL(it.subtotal)}*`)
+          .join("\n");
+        const resendMsg = encodeURIComponent(
+          `Olá *${BRAND_NAME}*! Segue a lista do meu pedido *#${o.orderCode}*:\n\n` +
+          `*Cliente:* ${o.clientName || currentUser.name}\n` +
+          `*Lista de Produtos:*\n${resendItemsLines}\n\n` +
+          `*Total:* *${formatBRL(o.totalAmount)}*`
+        );
 
         return `
           <div class="bg-white border border-sky-200/80 shadow-sm rounded-2xl p-4 sm:p-5 space-y-3">
@@ -1800,11 +1857,12 @@ Aguardo as instruções para combinar o envio e o pagamento!`;
         activeTabEl.className = "admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-emerald-600 bg-emerald-600 text-white transition";
       }
 
-      ["stock_alerts", "orders", "products", "bulk", "clients", "institutional", "settings", "admins"].forEach(v => {
+      ["stock_alerts", "daily_report", "orders", "products", "bulk", "clients", "institutional", "settings", "admins"].forEach(v => {
         document.getElementById(`view-${v}`).classList.toggle("hidden", v !== tab);
       });
 
       if (tab === "stock_alerts") renderAdminLowStockList();
+      if (tab === "daily_report") renderDailySalesReport();
       if (tab === "orders") renderAdminOrders();
       if (tab === "products") renderAdminProducts();
       if (tab === "clients") renderAdminClients();
@@ -1817,13 +1875,18 @@ Aguardo as instruções para combinar o envio e o pagamento!`;
     let editingImageProductId = null;
     let editingImageProductName = "";
 
-    function compressImageFileToDataUrl(file, maxSize = 680, quality = 0.78) {
+    function compressImageFileToDataUrl(file, maxSize = 560, quality = 0.72) {
       return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
+        if (!file) return reject(new Error("Nenhum arquivo selecionado."));
+        const objectUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          try {
             let { width, height } = img;
+            if (!width || !height) {
+              URL.revokeObjectURL(objectUrl);
+              return reject(new Error("Dimensões de imagem inválidas."));
+            }
             if (width > maxSize || height > maxSize) {
               if (width > height) {
                 height = Math.round((height * maxSize) / width);
@@ -1837,14 +1900,33 @@ Aguardo as instruções para combinar o envio e o pagamento!`;
             canvas.width = width;
             canvas.height = height;
             const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, width, height);
             ctx.drawImage(img, 0, 0, width, height);
-            resolve(canvas.toDataURL("image/jpeg", quality));
-          };
-          img.onerror = reject;
-          img.src = ev.target.result;
+
+            let dataUrl = canvas.toDataURL("image/jpeg", quality);
+            // Garante que fique bem abaixo do limite de 1MB do Firestore (~350KB máx)
+            if (dataUrl.length > 350000) {
+              const scale = 0.65;
+              canvas.width = Math.max(120, Math.round(width * scale));
+              canvas.height = Math.max(120, Math.round(height * scale));
+              ctx.fillStyle = "#ffffff";
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              dataUrl = canvas.toDataURL("image/jpeg", 0.65);
+            }
+            URL.revokeObjectURL(objectUrl);
+            resolve(dataUrl);
+          } catch (err) {
+            URL.revokeObjectURL(objectUrl);
+            reject(err);
+          }
         };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        img.onerror = () => {
+          URL.revokeObjectURL(objectUrl);
+          reject(new Error("Formato de imagem não suportado pelo navegador. Use JPG, PNG ou WEBP."));
+        };
+        img.src = objectUrl;
       });
     }
 
@@ -1893,7 +1975,10 @@ Aguardo as instruções para combinar o envio e o pagamento!`;
     };
 
     window.triggerEditProductImage = function (productId, prodName) {
-      if (!verifyCurrentAdminPassword()) return;
+      if (!currentAdmin) {
+        alert("Faça login como Administrador para anexar fotos.");
+        return;
+      }
       editingImageProductId = productId;
       editingImageProductName = prodName;
       const input = document.getElementById("hiddenEditProductImageInput");
@@ -1913,12 +1998,30 @@ Aguardo as instruções para combinar o envio e o pagamento!`;
           updatedAtMs: Date.now()
         });
         await logAdminAudit("Atualizou foto do produto", `Produto: ${editingImageProductName}`);
-        alert(`Foto de "${editingImageProductName}" atualizada com sucesso!`);
+        alert(`Foto de "${editingImageProductName}" anexada e salva com sucesso!`);
       } catch (err) {
-        alert("Erro ao salvar a foto do produto: " + err.message);
+        alert("Erro ao anexar a foto do produto: " + (err?.message || err));
       } finally {
         editingImageProductId = null;
         editingImageProductName = "";
+      }
+    };
+
+    window.setProductImageByUrl = async function (productId, prodName) {
+      if (!currentAdmin) return;
+      const prod = products.find(p => p.id === productId);
+      const currentUrl = (prod?.imageUrl && !prod.imageUrl.startsWith("data:")) ? prod.imageUrl : "";
+      const url = prompt(`Cole o link (URL) da foto para "${prodName}" (ou deixe em branco para remover a foto):`, currentUrl);
+      if (url === null) return;
+      try {
+        await updateDoc(doc(db, COL.products, productId), {
+          imageUrl: url.trim(),
+          updatedAtMs: Date.now()
+        });
+        await logAdminAudit("Atualizou link de foto do produto", `Produto: ${prodName}`);
+        alert(url.trim() ? `Link da foto salvo para "${prodName}"!` : `Foto removida de "${prodName}".`);
+      } catch (err) {
+        alert("Erro ao salvar link da foto: " + err.message);
       }
     };
 
@@ -2064,7 +2167,11 @@ Digite o novo valor (use ponto para centavos, ex: 380.00):`, Number(currentPrice
             <td class="p-3 text-right space-x-1.5 whitespace-nowrap">
               <button type="button" onclick="triggerEditProductImage('${p.id}', '${p.name.replace(/'/g, "")}')"
                 class="px-2.5 py-1 rounded bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 text-[11px] font-bold">
-                📷 Foto
+                📷 Anexar Foto
+              </button>
+              <button type="button" onclick="setProductImageByUrl('${p.id}', '${p.name.replace(/'/g, "")}')"
+                class="px-2 py-1 rounded bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-[11px] font-medium" title="Colar URL da imagem">
+                🔗 URL
               </button>
               <button type="button" onclick="editProductStock('${p.id}', '${p.name.replace(/'/g, "")}', ${stock})"
                 class="px-2.5 py-1 rounded bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 text-[11px] font-bold">
@@ -2323,6 +2430,176 @@ Digite o novo valor (use ponto para centavos, ex: 380.00):`, Number(currentPrice
         </div>
       `;
     }
+
+
+    // --- RELATÓRIO DIÁRIO DE VENDAS FECHADAS (IMPRESSÃO ADMIN) ---
+    function getTodayISOStringLocal() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function toLocalISODate(ms) {
+      if (!ms) return "";
+      const dt = new Date(Number(ms));
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, "0");
+      const d = String(dt.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    window.renderDailySalesReport = function () {
+      const container = document.getElementById("printableDailyReportArea");
+      const dateInput = document.getElementById("dailyReportDateInput");
+      const modeSelect = document.getElementById("dailyReportStatusFilter");
+      if (!container) return;
+
+      if (dateInput && !dateInput.value) {
+        dateInput.value = getTodayISOStringLocal();
+      }
+      const selectedDate = dateInput?.value || getTodayISOStringLocal();
+      const mode = modeSelect?.value || "PAID_ONLY";
+
+      const dayOrders = orders
+        .filter(o => {
+          if (toLocalISODate(o.createdAtMs) !== selectedDate) return false;
+          if (mode === "PAID_ONLY") return o.status === "PAID";
+          return o.status === "PAID" || o.status === "PENDING";
+        })
+        .sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0));
+
+      const totalRevenue = dayOrders.reduce((acc, o) => acc + Number(o.totalAmount || 0), 0);
+      const totalPieces = dayOrders.reduce((acc, o) => acc + Number(o.totalPieces || (o.items || []).reduce((s, i) => s + Number(i.qty || 0), 0)), 0);
+
+      // Consolidado de produtos vendidos no dia
+      const productTotals = {};
+      dayOrders.forEach(o => {
+        (o.items || []).forEach(it => {
+          const key = it.productName || "Produto";
+          if (!productTotals[key]) productTotals[key] = { qty: 0, revenue: 0 };
+          productTotals[key].qty += Number(it.qty || 0);
+          productTotals[key].revenue += Number(it.subtotal || 0);
+        });
+      });
+      const consolidatedProducts = Object.entries(productTotals).sort((a, b) => a[0].localeCompare(b[0], "pt-BR"));
+
+      const [yy, mm, dd] = selectedDate.split("-");
+      const formattedDateBR = `${dd}/${mm}/${yy}`;
+      const generatedAt = new Date().toLocaleString("pt-BR");
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-slate-900 pb-4">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-sky-900">LABPEPS • RELATÓRIO GERENCIAL</span>
+            <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Relatório Diário de Vendas Fechadas</h2>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Data de Referência: <strong>${formattedDateBR}</strong> •
+              Filtro: <strong>${mode === "PAID_ONLY" ? "Vendas Pagas / Confirmadas" : "Vendas Pagas + Em Atendimento WPP"}</strong>
+            </p>
+          </div>
+          <div class="text-right text-xs text-slate-500">
+            <p>Emitido em: <strong>${generatedAt}</strong></p>
+            <p>Responsável: <strong>${currentAdmin?.name || "Administrador"}</strong></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div class="border border-slate-300 rounded-xl p-3.5 bg-slate-50">
+            <p class="text-[11px] font-semibold text-slate-600 uppercase">Pedidos no Dia</p>
+            <p class="text-xl font-extrabold text-slate-900 mt-1">${dayOrders.length}</p>
+          </div>
+          <div class="border border-slate-300 rounded-xl p-3.5 bg-slate-50">
+            <p class="text-[11px] font-semibold text-slate-600 uppercase">Peças Vendidas</p>
+            <p class="text-xl font-extrabold text-sky-900 mt-1">${totalPieces} un.</p>
+          </div>
+          <div class="border border-emerald-400 rounded-xl p-3.5 bg-emerald-50">
+            <p class="text-[11px] font-semibold text-emerald-800 uppercase">Faturamento Total</p>
+            <p class="text-xl font-extrabold text-emerald-800 mt-1">${formatBRL(totalRevenue)}</p>
+          </div>
+        </div>
+
+        ${dayOrders.length === 0 ? `
+          <div class="border border-dashed border-slate-300 rounded-xl p-8 text-center text-xs text-slate-500">
+            Nenhuma venda encontrada para a data <strong>${formattedDateBR}</strong> neste filtro.
+          </div>
+        ` : `
+          <div class="space-y-2">
+            <h4 class="font-bold text-xs uppercase tracking-wider text-slate-800">1. Detalhamento dos Pedidos Fechados (${dayOrders.length})</h4>
+            <div class="overflow-x-auto border border-slate-300 rounded-xl">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead class="bg-slate-100 text-slate-800 border-b border-slate-300">
+                  <tr>
+                    <th class="p-2.5 border-r border-slate-200">Pedido</th>
+                    <th class="p-2.5 border-r border-slate-200">Hora</th>
+                    <th class="p-2.5 border-r border-slate-200">Cliente / WhatsApp</th>
+                    <th class="p-2.5 border-r border-slate-200">Itens Comprados</th>
+                    <th class="p-2.5 border-r border-slate-200">Status</th>
+                    <th class="p-2.5 text-right">Valor Total</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${dayOrders.map(o => {
+                    const timeStr = o.createdAtMs ? new Date(o.createdAtMs).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "-";
+                    const itemsDesc = (o.items || []).map(it => `${it.qty}x ${it.productName} (${formatBRL(it.subtotal)})`).join("<br>");
+                    const stLabel = o.status === "PAID" ? "Pago ✓" : "WPP Pendente";
+                    return `
+                      <tr>
+                        <td class="p-2.5 font-mono font-bold text-slate-900 border-r border-slate-200 align-top">#${o.orderCode}</td>
+                        <td class="p-2.5 text-slate-600 border-r border-slate-200 align-top">${timeStr}</td>
+                        <td class="p-2.5 border-r border-slate-200 align-top">
+                          <strong class="text-slate-900">${o.clientName || "-"}</strong><br>
+                          <span class="text-[11px] text-slate-500">${o.clientWhatsapp || "-"}</span>
+                        </td>
+                        <td class="p-2.5 text-slate-800 border-r border-slate-200 align-top leading-relaxed">${itemsDesc}</td>
+                        <td class="p-2.5 font-semibold border-r border-slate-200 align-top">${stLabel}</td>
+                        <td class="p-2.5 text-right font-extrabold text-slate-900 align-top">${formatBRL(o.totalAmount)}</td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+                <tfoot class="bg-slate-100 border-t-2 border-slate-400 font-extrabold text-slate-900">
+                  <tr>
+                    <td colspan="5" class="p-2.5 text-right uppercase">Total Geral do Dia (${formattedDateBR}):</td>
+                    <td class="p-2.5 text-right text-emerald-800">${formatBRL(totalRevenue)}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-2">
+            <h4 class="font-bold text-xs uppercase tracking-wider text-slate-800">2. Resumo Consolidado por Produto Saído no Dia</h4>
+            <div class="overflow-x-auto border border-slate-300 rounded-xl">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead class="bg-slate-100 text-slate-800 border-b border-slate-300">
+                  <tr>
+                    <th class="p-2.5 border-r border-slate-200">Produto</th>
+                    <th class="p-2.5 border-r border-slate-200 text-center">Qtd. Vendida</th>
+                    <th class="p-2.5 text-right">Subtotal Gerado</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${consolidatedProducts.map(([prodName, info]) => `
+                    <tr>
+                      <td class="p-2.5 font-semibold text-slate-900 border-r border-slate-200">${prodName}</td>
+                      <td class="p-2.5 text-center font-bold border-r border-slate-200">${info.qty} un.</td>
+                      <td class="p-2.5 text-right font-bold text-slate-900">${formatBRL(info.revenue)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `}
+      `;
+    };
+
+    window.printDailySalesReport = function () {
+      renderDailySalesReport();
+      window.print();
+    };
 
     // --- GESTÃO DE PEDIDOS (ADMIN) ---
     window.setOrderStatus = async function (orderId, newStatus) {
@@ -2903,6 +3180,7 @@ Digite o novo valor (use ponto para centavos, ex: 380.00):`, Number(currentPrice
       updateClientHeaderUI();
       renderMyOrders();
       renderAdminOrders();
+      renderDailySalesReport();
       renderAdminClients();
       checkExpiredReservationsAndNotifyAdmins();
     });
