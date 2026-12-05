@@ -126,7 +126,12 @@
               class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 placeholder-slate-400 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Senha *</label>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-semibold text-slate-700">Senha *</label>
+              <button type="button" onclick="switchGateAuthMode('recover')" class="text-xs font-semibold text-sky-800 hover:text-emerald-700 underline">
+                Esqueci minha senha
+              </button>
+            </div>
             <input id="gateLoginPassword" type="password" required placeholder="Sua senha"
               class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 placeholder-slate-400 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
@@ -136,6 +141,43 @@
           <p class="text-center text-xs text-slate-500 pt-1">
             Primeiro acesso? <button type="button" onclick="switchGateAuthMode('register')" class="text-sky-800 font-semibold underline">Crie seu cadastro agora</button>
           </p>
+        </form>
+
+        <form id="gateRecoverForm" onsubmit="handleGateRecoverPassword(event)" class="hidden mt-5 space-y-3.5">
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 text-xs text-slate-700 leading-relaxed">
+            <strong>Recuperação de Senha:</strong> Confirme o <strong>E-mail</strong> e o <strong>WhatsApp (com DDD)</strong> usados no seu cadastro para redefinir sua senha imediatamente.
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail cadastrado *</label>
+            <input id="gateRecEmail" type="email" required placeholder="seuemail@exemplo.com"
+              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 placeholder-slate-400 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp cadastrado (com DDD) *</label>
+            <input id="gateRecPhone" type="tel" required placeholder="Ex: 11999998888"
+              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 placeholder-slate-400 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Nova Senha *</label>
+            <input id="gateRecNewPassword" type="password" required minlength="4" placeholder="Mínimo 4 caracteres"
+              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 placeholder-slate-400 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Confirmar Nova Senha *</label>
+            <input id="gateRecConfirmPassword" type="password" required minlength="4" placeholder="Repita a nova senha"
+              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 placeholder-slate-400 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-sky-900 hover:bg-sky-800 text-white font-bold text-sm transition shadow-md">
+            Redefinir Senha e Entrar &rarr;
+          </button>
+          <div class="flex items-center justify-between text-xs pt-1">
+            <button type="button" onclick="switchGateAuthMode('login')" class="text-slate-600 hover:text-slate-900 font-semibold underline">
+              &larr; Voltar ao Login
+            </button>
+            <button type="button" onclick="requestPasswordHelpViaWhatsapp()" class="text-emerald-700 hover:text-emerald-800 font-semibold underline">
+              Preciso de ajuda no WhatsApp
+            </button>
+          </div>
         </form>
       </div>
     </div>
@@ -885,16 +927,20 @@
   };
   window.switchGateAuthMode = function (mode) {
     const isRegister = mode === "register";
+    const isLogin = mode === "login";
+    const isRecover = mode === "recover";
     const regForm = document.getElementById("gateRegisterForm");
     const loginForm = document.getElementById("gateLoginForm");
+    const recForm = document.getElementById("gateRecoverForm");
     const tabReg = document.getElementById("gateTabRegister");
     const tabLogin = document.getElementById("gateTabLogin");
     if (regForm) regForm.classList.toggle("hidden", !isRegister);
-    if (loginForm) loginForm.classList.toggle("hidden", isRegister);
+    if (loginForm) loginForm.classList.toggle("hidden", !isLogin);
+    if (recForm) recForm.classList.toggle("hidden", !isRecover);
     const activeCls = "text-sm font-bold text-sky-800 border-b-2 border-emerald-600 pb-1";
     const inactiveCls = "text-sm font-bold text-slate-400 hover:text-slate-700 pb-1";
     if (tabReg) tabReg.className = isRegister ? activeCls : inactiveCls;
-    if (tabLogin) tabLogin.className = !isRegister ? activeCls : inactiveCls;
+    if (tabLogin) tabLogin.className = (isLogin || isRecover) ? activeCls : inactiveCls;
   };
 </script>
 <script type="module">
@@ -1003,14 +1049,92 @@
 
     window.switchGateAuthMode = function (mode) {
       const isRegister = mode === "register";
+      const isLogin = mode === "login";
+      const isRecover = mode === "recover";
       document.getElementById("gateRegisterForm").classList.toggle("hidden", !isRegister);
-      document.getElementById("gateLoginForm").classList.toggle("hidden", isRegister);
+      document.getElementById("gateLoginForm").classList.toggle("hidden", !isLogin);
+      const recForm = document.getElementById("gateRecoverForm");
+      if (recForm) recForm.classList.toggle("hidden", !isRecover);
 
       const activeCls = "text-sm font-bold text-sky-800 border-b-2 border-emerald-600 pb-1";
       const inactiveCls = "text-sm font-bold text-slate-400 hover:text-slate-700 pb-1";
 
       document.getElementById("gateTabRegister").className = isRegister ? activeCls : inactiveCls;
-      document.getElementById("gateTabLogin").className = !isRegister ? activeCls : inactiveCls;
+      document.getElementById("gateTabLogin").className = (isLogin || isRecover) ? activeCls : inactiveCls;
+    };
+
+    function normalizePhoneLastDigits(phoneStr) {
+      const digits = String(phoneStr || "").replace(/\D/g, "");
+      if (digits.length >= 10) return digits.slice(-11);
+      return digits;
+    }
+
+    window.handleGateRecoverPassword = async function (e) {
+      e.preventDefault();
+      const email = document.getElementById("gateRecEmail").value.trim().toLowerCase();
+      const phoneRaw = document.getElementById("gateRecPhone").value.replace(/\D/g, "");
+      const newPassword = document.getElementById("gateRecNewPassword").value;
+      const confirmPassword = document.getElementById("gateRecConfirmPassword").value;
+
+      if (phoneRaw.length < 10) {
+        alert("Informe o telefone/WhatsApp cadastrado com DDD.");
+        return;
+      }
+      if (newPassword.length < 4) {
+        alert("A nova senha deve ter no mínimo 4 caracteres.");
+        return;
+      }
+      if (newPassword !== confirmPassword) {
+        alert("A confirmação da nova senha não confere.");
+        return;
+      }
+
+      const foundUser = users.find(u => (u.email || "").toLowerCase() === email);
+      if (!foundUser) {
+        alert("Nenhum cadastro encontrado com este e-mail.");
+        return;
+      }
+
+      const savedPhoneNorm = normalizePhoneLastDigits(foundUser.phone);
+      const inputPhoneNorm = normalizePhoneLastDigits(phoneRaw);
+
+      if (!savedPhoneNorm || savedPhoneNorm !== inputPhoneNorm) {
+        alert("O número de WhatsApp informado não confere com o cadastrado para este e-mail.");
+        return;
+      }
+
+      try {
+        await updateDoc(doc(db, COL.users, foundUser.id), {
+          password: newPassword,
+          passwordUpdatedAtMs: Date.now()
+        });
+
+        currentUser = { ...foundUser, password: newPassword };
+        localStorage.setItem(STORAGE_PREFIX + "_user_id", foundUser.id);
+        document.getElementById("gateRecoverForm").reset();
+        switchGateAuthMode("login");
+        updateClientHeaderUI();
+        updateWelcomeGateVisibility();
+        alert("Senha redefinida com sucesso! Você já está conectado ao catálogo.");
+      } catch (err) {
+        alert("Erro ao atualizar a senha: " + (err?.message || err));
+      }
+    };
+
+    window.requestPasswordHelpViaWhatsapp = function () {
+      const waNumber = getStoreWhatsappNumber();
+      if (!waNumber) {
+        alert("O WhatsApp oficial da loja ainda não foi configurado pelo administrador.");
+        return;
+      }
+      const typedEmail = (document.getElementById("gateRecEmail")?.value || document.getElementById("gateLoginEmail")?.value || "").trim();
+      const msg = encodeURIComponent(
+        `Olá *${BRAND_NAME}*! Esqueci minha senha de acesso ao catálogo e preciso de ajuda para recuperar minha conta.${typedEmail ? `
+*E-mail:* ${typedEmail}` : ""}`
+      );
+      const waUrl = `https://wa.me/${waNumber}?text=${msg}`;
+      const opened = window.open(waUrl, "_blank");
+      if (!opened) window.location.href = waUrl;
     };
 
     window.handleGateRegister = async function (e) {
@@ -2853,11 +2977,15 @@ Digite o novo valor (use ponto para centavos, ex: 380.00):`, Number(currentPrice
               <h4 class="font-bold text-slate-900 text-sm">${u.name}</h4>
               <p class="text-xs text-slate-500">E-mail: ${u.email} • WhatsApp: <strong>${u.phone}</strong> • Cadastro: ${formatDateTime(u.createdAtMs)}</p>
             </div>
-            <div class="flex items-center gap-3 text-xs">
-              <div class="text-right">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <div class="text-right mr-1">
                 <p class="text-slate-500">Pedidos: <strong class="text-slate-900">${clientOrders.length}</strong></p>
                 <p class="text-emerald-700 font-bold">Total: ${formatBRL(totalSpent)}</p>
               </div>
+              <button type="button" onclick="adminResetClientPassword('${u.id}', '${(u.name || "").replace(/'/g, "")}')"
+                class="px-3 py-2 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 font-semibold">
+                🔑 Redefinir Senha
+              </button>
               ${waPhone ? `
                 <a href="https://wa.me/${waPhone}" target="_blank" class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">
                   Chamar WPP
@@ -2867,6 +2995,22 @@ Digite o novo valor (use ponto para centavos, ex: 380.00):`, Number(currentPrice
           </div>
         `;
       }).join("");
+    };
+
+    window.adminResetClientPassword = async function (userId, clientName) {
+      if (!verifyCurrentAdminPassword()) return;
+      const newPass = prompt(`Digite a nova senha provisória para o cliente "${clientName}" (mínimo 4 caracteres):`);
+      if (newPass === null) return;
+      if (newPass.trim().length < 4) {
+        alert("A senha deve ter pelo menos 4 caracteres.");
+        return;
+      }
+      await updateDoc(doc(db, COL.users, userId), {
+        password: newPass.trim(),
+        passwordUpdatedAtMs: Date.now()
+      });
+      await logAdminAudit("Redefiniu senha de cliente", `Cliente: ${clientName}`);
+      alert(`Senha de "${clientName}" alterada com sucesso! Informe a nova senha ao cliente.`);
     };
 
     // --- ADMINS & AUDITORIA ---
