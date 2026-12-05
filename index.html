@@ -394,6 +394,24 @@
     </div>
   </div>
 
+  <!-- MODAL LIGHTBOX (VISUALIZAR FOTO DO PRODUTO INTEIRA) -->
+  <div id="productImageLightbox" onclick="if(event.target === this) closeProductImageLightbox()"
+    class="hidden fixed inset-0 z-[60] bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="relative max-w-3xl w-full bg-zinc-950 border border-sky-400/30 rounded-2xl overflow-hidden shadow-2xl flex flex-col">
+      <div class="flex items-center justify-between gap-3 px-4 py-3 bg-zinc-900/95 border-b border-zinc-800">
+        <h3 id="lightboxProductTitle" class="text-sm sm:text-base font-bold text-white truncate">Foto do Produto</h3>
+        <button type="button" onclick="closeProductImageLightbox()"
+          class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition">
+          ✕ Fechar
+        </button>
+      </div>
+      <div class="p-3 sm:p-5 flex items-center justify-center bg-zinc-950 max-h-[82vh] overflow-auto">
+        <img id="lightboxProductImg" src="" alt="Foto inteira do produto"
+          class="max-w-full max-h-[75vh] w-auto h-auto object-contain rounded-lg shadow-lg" />
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL CARRINHO (FINALIZAÇÃO DIRETA NO WHATSAPP) -->
   <div id="cartModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
     <div class="bg-white border border-sky-200 rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
@@ -825,6 +843,20 @@
 
   <!-- Firebase SDK + Lógica Completa LABPEPS -->
   <script>
+
+  window.openProductImageLightbox = function (productId) {
+    if (typeof window._openProductImageLightboxImpl === "function") {
+      window._openProductImageLightboxImpl(productId);
+    }
+  };
+  window.closeProductImageLightbox = function () {
+    const el = document.getElementById("productImageLightbox");
+    if (el) el.classList.add("hidden");
+  };
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape") window.closeProductImageLightbox();
+  });
+
   window.openAdminModal = function () {
     const el = document.getElementById("adminModal");
     if (el) el.classList.remove("hidden");
@@ -1094,6 +1126,18 @@
       return true;
     }
 
+
+    window._openProductImageLightboxImpl = function (productId) {
+      const p = products.find(item => item.id === productId);
+      if (!p || !p.imageUrl) return;
+      const modal = document.getElementById("productImageLightbox");
+      const img = document.getElementById("lightboxProductImg");
+      const title = document.getElementById("lightboxProductTitle");
+      if (title) title.textContent = p.name || "Foto do Produto";
+      if (img) img.src = p.imageUrl;
+      if (modal) modal.classList.remove("hidden");
+    };
+
     // --- MODAIS ---
     window.openCartModal = () => {
       renderCartModal();
@@ -1284,7 +1328,7 @@
           ${summary.items.map(({ product: p, qty, stock, exceedsStock, subtotal }) => `
             <div class="bg-white border ${exceedsStock ? 'border-red-400' : 'border-sky-200/80'} shadow-sm rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="flex items-center gap-3">
-                ${p.imageUrl ? `<img src="${p.imageUrl}" alt="${p.name}" onerror="this.style.display='none';" class="w-12 h-12 rounded-lg object-cover border border-sky-200 bg-zinc-950 shrink-0" />` : ''}
+                ${p.imageUrl ? `<img src="${p.imageUrl}" alt="${p.name}" onclick="openProductImageLightbox('${p.id}')" title="Clique para ver a foto inteira" onerror="this.style.display='none';" class="w-12 h-12 rounded-lg object-cover border border-sky-200 bg-zinc-950 shrink-0 cursor-zoom-in" />` : ''}
                 <div class="space-y-0.5">
                 <div class="flex items-center gap-2">
                   ${p.category ? `<span class="text-[10px] font-semibold text-sky-800 uppercase">${p.category}</span>` : ''}
@@ -1564,8 +1608,13 @@ Aguardo as instruções para combinar o envio e o pagamento!`;
               ` : ''}
 
               ${p.imageUrl ? `
-                <div class="mt-3 w-full h-44 rounded-xl overflow-hidden border border-sky-200/80 bg-zinc-950 flex items-center justify-center">
-                  <img src="${p.imageUrl}" alt="${p.name}" onerror="this.parentElement.style.display='none';" class="w-full h-full object-cover" />
+                <div onclick="openProductImageLightbox('${p.id}')" title="Clique para ver a foto inteira"
+                  class="group relative mt-3 w-full h-44 rounded-xl overflow-hidden border border-sky-200/80 bg-zinc-950 flex items-center justify-center cursor-zoom-in">
+                  <img src="${p.imageUrl}" alt="${p.name}" onerror="this.parentElement.style.display='none';"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" />
+                  <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/70 text-white text-[10px] font-semibold backdrop-blur-sm">
+                    🔍 Ver inteira
+                  </span>
                 </div>
               ` : ''}
 
